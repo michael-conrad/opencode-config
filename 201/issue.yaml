@@ -6,3 +6,4 @@ number: 201
 title: '[SPEC-FIX] Remove unconditional per-turn diagnostic from session-enforcement.ts'
 github_url: https://github.com/michael-conrad/opencode-config/issues/201
 status: closed
+remote_url: https://github.com/michael-conrad/opencode-config/issues/201

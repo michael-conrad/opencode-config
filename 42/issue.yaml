@@ -5,3 +5,4 @@ title: '[SPEC-FIX] Remove duplicate plugin injections that opencode-cli already 
   natively'
 github_url: https://github.com/michael-conrad/opencode-config/issues/42
 status: closed
+remote_url: https://github.com/michael-conrad/opencode-config/issues/42

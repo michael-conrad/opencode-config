@@ -6,3 +6,4 @@ title: '[SPEC-FIX] .issues/ issues-data remote push — setup verification + pip
   integration'
 github_url: https://github.com/michael-conrad/opencode-config/issues/150
 status: closed
+remote_url: https://github.com/michael-conrad/opencode-config/issues/150

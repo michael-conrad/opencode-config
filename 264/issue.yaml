@@ -4,3 +4,4 @@ title: '[SPEC-FIX] pre-push hook silent failure on branches without numeric issu
   segment'
 github_url: https://github.com/michael-conrad/opencode-config/issues/264
 status: closed
+remote_url: https://github.com/michael-conrad/opencode-config/issues/264

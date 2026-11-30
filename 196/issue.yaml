@@ -29,3 +29,4 @@ body: "## Plan for #196: Replace .gitmodules detection with filesystem glob scan
   \ phase)\n- Target: dev\n"
 github_url: https://github.com/michael-conrad/opencode-config/issues/196
 status: closed
+remote_url: https://github.com/michael-conrad/opencode-config/issues/196

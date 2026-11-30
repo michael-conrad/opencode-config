@@ -4,3 +4,4 @@ title: '[SPEC] Orchestrator-Serial Pipeline — Replace divide-and-conquer monol
   sub-agent dispatch with 11-step orchestrator-routed serial pipeline'
 github_url: https://github.com/michael-conrad/opencode-config/issues/148
 status: closed
+remote_url: https://github.com/michael-conrad/opencode-config/issues/148

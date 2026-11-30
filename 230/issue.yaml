@@ -4,3 +4,4 @@ number: 230
 title: '[SPEC-FIX] Update default model for CLI opencode test runs to ollama/qwen3.6:35b-256k'
 github_url: https://github.com/michael-conrad/opencode-config/issues/230
 status: closed
+remote_url: https://github.com/michael-conrad/opencode-config/issues/230

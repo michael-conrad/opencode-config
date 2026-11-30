@@ -6,3 +6,4 @@ title: '[SPEC-FIX] Cleanup pipeline: auto-authorize destructive git ops on non-p
   branches'
 github_url: https://github.com/michael-conrad/opencode-config/issues/78
 status: closed
+remote_url: https://github.com/michael-conrad/opencode-config/issues/78
