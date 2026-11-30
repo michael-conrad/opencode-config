@@ -15,3 +15,26 @@ comments:
     does not confirm" (the 2026-11-28 mass-write lesson, research/episode-2026-11-28.md).
     Store hygiene proceeds automatically by that bar; no ticket required.
   timestamp: '2026-11-30T04:24:17+00:00'
+- type: internal
+  body: 'Executed fix pass (2026-11-30), completion bar met with zero exceptions:
+
+    - Phase 1 deletions (issues-data a5326419): 226 agent-minted records deleted —
+    184 no-tracker fixture/junk, 42 counter-minted collisions, 2413 cross-repo mirror
+    (native content in .opencode#2413). Guarded: verified tracker truth maps (gh api
+    2026-11-30), non-empty links.yaml guard (0 hits), tracked-content reference scan
+    (deck behavioral fixtures resolve from deck fixture corpus, never the live store;
+    store cross-refs confined to _legacy archive duplicates).
+
+    - Phase 2 identity repair (8a7085ea): 197 tracker-mirror records anchored — remote_url
+    = https://github.com/michael-conrad/opencode-config/issues/N for records where
+    folder number AND normalized title (exact 86 / truncation-prefix 111) both anchor
+    a live tracker ticket. No unconfirmed writes (validator regex accepts /issues/
+    form only; 0 PR-only mirrors existed).
+
+    - 682 (b925ab46): removed — the 2026-11-25 root-index entanglement that fenced
+    it is gone (root index carries no unmerged .issues/ entries); record was May-2026
+    pre-split artifact-only debris, unanchorable, unreferenced.
+
+    - validate-yaml: baseline exit 1 with 424 findings → final exit 0, zero findings.
+    Store synced (b925ab46 = origin/issues-data).'
+  timestamp: '2026-11-30T04:32:18+00:00'
