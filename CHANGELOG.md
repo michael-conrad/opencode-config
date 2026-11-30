@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.4.0] - 2026-11-29
+
+### Changed
+
+- **Release v0.4.0: .opencode submodule pointer update** (.opencode gitlink `7e50437` → `81ac693`, hash-permanence tag `opencode-config/v0.4.0-.opencode`): the pointer captures the deck's remote trunk tip, delivering deck PRs michael-conrad/.opencode#2753–#2785 since release v0.3.0 — release-candidate composition protocol (pointer promotion to remote trunk tips, clean-room verification gate, DRIFT_FAIL triage, plumbing capture with post-capture assertion; #2750, #2753), hash-permanence tag branch-slug fallback (#2759), one-in-flight sub-agent dispatch bound as a floor directive (#2772), remote-first issue-number acquisition and record identity anchor (#2774, #2769), store-mount state defect classes as agent-owned repair-on-discovery (#2781), ragsync retrieval launch hardening (#2624), search-before-filing mandate and pre-triage freshness gate (#2756, #2764), validate-yaml qualified-path findings and repair-on-discovery (#2763, #2755), stacked-PR term anchor and complete-at-filing foreclosure (#2760, #2768), GitBucket label/body REST deviation docs (#2331), database-migrations applied-state discipline (#2780), blocker-first spec/plan escalation ordering (#2784), and local-issues sync/init up_to_date scoping.
+
 ## [Unreleased]
 
 ### Added
