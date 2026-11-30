@@ -4,7 +4,96 @@ status: open
 labels:
 - needs-approval
 - bug
-body: ''
+body: '## Problem
+
+
+  The parent repo''s `.issues/` store (opencode-config namespace) carries records
+  without truthful tracker anchors. The 2026-11-25 identity sweep (#2769 validator
+  taxonomy) flagged 427 records; after the 4 same-day tracker-confirmed repairs, 423
+  residual remain — 422 `missing-remote-identity`, 1 `remote-repo-mismatch` (`2413`).
+
+
+  The population is mostly debris, not lost work:
+
+
+  - **~184 `no-tracker-number` records** (`1000`, `9001–9005`, `9901–9907`, …): synthetic
+  test fixtures with explicit fixture provenance ("Test Issue", "AI-generated fixture
+  for .opencode#2664 scenarios"), minted in the counter-numbering era.
+
+  - **Legacy artifact-only folders** (no `issue.yaml`): the #2449 class.
+
+  - **Foreign-deck mirror**: `2413` — content belongs to `michael-conrad/.opencode`
+  and even carries a `.opencode` `remote_url`; it is a cross-repo record sitting in
+  this repo''s store, which this repo''s rules forbid.
+
+  - **A small residual** of genuine work records: tracker-mirrors with title drift,
+  and counter-minted numbers above the tracker''s max (379).
+
+
+  History: a mechanical repair run of 2026-11-28 wrote 225 number-derived `remote_url`s
+  and was **reverted in full** (`issues-data` `8100aa5e`) — number existence is not
+  correspondence, and the writes fabricated identity anchors on mismatched records
+  (the #2770/#2769 defect class). `research/episode-2026-11-28.md` records the incident
+  and the tool finding: `update --remote-url` pointed at an artifact-only directory
+  materializes a phantom `issue.yaml`.
+
+
+  ## Scope
+
+
+  Two moves, in order, confined to this repo''s `.issues/` store:
+
+
+  1. **Bulk disposition of the obvious classes.** The fixture/junk population (the
+  `no-tracker-number` "Test Issue"/fixture classes and empty artifact-only debris)
+  is dispositioned as a set, not record-by-record: deletion, archival, or retention
+  as named fixtures — per the developer''s direction, recorded once. Deletion happens
+  only on the developer''s explicit instruction (destructive gate).
+
+  2. **Judgment pass on the small residual.** Per-record provenance for the remainder
+  — tracker-mirror (with title drift, resolved from recorded history), foreign mirror,
+  or unresolved — with content-preserving mutations only.
+
+
+  ## Requirements
+
+
+  - R-1. The `2413` cross-repo record is closed under the no-cross-repo rule: restored
+  to the `.opencode` store (re-home) or deleted on the developer''s explicit instruction.
+  No foreign-repo record remains in this store at completion.
+
+  - R-2. Tracker-mirror records gain their truthful `remote_url` only where number
+  + title (history-resolved) both anchor the correspondence; the 2026-11-28 mass-write
+  pattern is not repeated.
+
+  - R-3. No record gains a `remote_url` the live tracker does not confirm; no bulk
+  silent mutation.
+
+  - R-4. Dispositions (delete / archive / keep-as-fixture) for the bulk classes are
+  the developer''s direction, recorded in this ticket; the agent decides per-record
+  only inside the judgment residual.
+
+  - R-5. The validator (`validate-yaml` exit 0) passes on the store at completion
+  — the current exit-1 on the parent store is the defect this work clears.
+
+
+  ## Out of scope
+
+
+  - The `.opencode/.issues/` store''s own hygiene (its records belong to its store;
+  any work there is a deck-store ticket, not this one).
+
+  - Record `682`''s root-index entanglement (already reported read-only, awaiting
+  its own disposition).
+
+
+  ## Verification evidence
+
+
+  `research/` beside this record: residual-list.tsv (the 423), repair-list.tsv, episode-2026-11-28.md
+  (revert + tool finding), validate-after.txt.
+
+  '
 created_at: '2026-11-25T04:46:29+00:00'
-updated_at: '2026-11-25T04:46:30+00:00'
+updated_at: '2026-11-30T04:20:43+00:00'
 remote_url: https://github.com/michael-conrad/opencode-config/issues/380
