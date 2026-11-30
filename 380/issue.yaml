@@ -7,89 +7,62 @@ labels:
 body: '## Problem
 
 
-  The parent repo''s `.issues/` store carries records without truthful tracker anchors.
-  The 2026-11-25 identity sweep (#2769 taxonomy) flagged 427; after 4 same-day confirmed
-  repairs, 423 residual remain (422 `missing-remote-identity`, 1 `remote-repo-mismatch`).
-  Mostly debris, not lost work: ~184 fixture records ("Test Issue", `9001–9005`, `9901–9907`,
-  …), legacy artifact-only folders (#2449 class), cross-repo contaminants, and a small
-  genuine residual. Validator exits 1 on the store today. A 2026-11-28 mechanical
-  mass-write of 225 `remote_url`s was reverted in full (`issues-data` `8100aa5e`);
-  `research/episode-2026-11-28.md` records why (number existence ≠ correspondence)
-  and the tool finding that `update --remote-url` on artifact-only dirs materializes
-  phantom `issue.yaml`.
+  The parent repo''s `.issues/` store (opencode-config namespace) is defective: it
+  validates red (`validate-yaml` exit 1) with 423 findable identity defects — ~184
+  agent-minted fixture records ("Test Issue", `9001–9005`, `9901–9907`, …), legacy
+  artifact-only folders, cross-repo mirror records (`2413` mirrors `.opencode#2413`),
+  and a handful of records whose folder number names a different tracker ticket than
+  the record''s content. A 2026-11-28 mass-write of 225 number-derived `remote_url`s
+  was reverted in full (`issues-data` `8100aa5e`); that incident''s lesson (number
+  existence ≠ correspondence) and the phantom-manifest tool finding are recorded in
+  `research/episode-2026-11-28.md`.
 
 
-  ## Division of labor
+  ## Fix
 
 
-  **Agent-owned store hygiene — no approval gate, run as workspace maintenance on
-  the `issues-data` branch (deck-workspace-repair authorization, #2781 class):**
+  This is store hygiene, not a work program: one agent-owned repair pass on the `issues-data`
+  branch, run automatically under the store''s repair-on-discovery duty (#2781) —
+  no dispositions, no approval gates:
 
 
-  - Track-mirror repair: truthful `remote_url` only where number + title (history-resolved)
-  both anchor the correspondence — the mass-write pattern is not repeated; no unconfirmed
-  identity writes.
+  1. **Correct** every record where number + title (history-resolved) anchor a real
+  tracker ticket: write `remote_url` via the tool. Never write an anchor the tracker
+  does not confirm.
 
-  - Artifact-only folder handling per the store guide (no phantom manifests).
+  2. **Delete** the agent-minted cross-repo mirror records (`2413` et al.) — agent-created
+  trash, agent-cleaned (developer directive, 2026-11-29); the native home already
+  holds the content.
 
-  - Fixture retention: where a fixture is load-bearing for scenarios, tag and keep
-  it — no ticket ceremony per record.
+  3. **Delete** the agent-minted fixture/junk records when nothing references them;
+  tag-and-keep only fixtures load-bearing for committed scenarios.
 
-  - Store-internal renumber of counter-minted numbers that collide with real tracker
-  tickets, when the store''s own tooling supports it without destroying content.
+  4. **Leave in place, untouched:** artifact-only folders per the store guide, any
+  record without agent-minting evidence, and `682` (root-index entanglement, separate
+  ticket).
 
-  - **Cross-repo trash removal (automatic, repair-on-discovery):** cross-repo records
-  in this store that the agent itself minted (mirror records, misplaced deck records,
-  stray foreign-repo pointers) are removed by the agent on discovery without a gate
-  — the agent created the trash, the agent cleans it up (developer directive, 2026-11-29).
-  Where the record''s native home already holds the content (e.g. `2413` mirrors `.opencode#2413`),
-  the parent-store copy is simply deleted; nothing is fabricated to replace it. Provenance
-  of each removal (record number, why it is agent-minted cross-repo trash, the store
-  evidence) is recorded in this ticket.
-
-
-  **Developer decision — remaining gated items:**
-
-
-  - D-1. **Fixture/junk deletion** — the fixture class and empty debris *this session''s
-  evidence cannot attribute to agent minting*, or otherwise ambiguous. Until directed,
-  they stay in place.
-
-  - D-2. **Cross-repo records of non-agent provenance** (created by a human or by
-  unknown machinery): same no-foreign-record end state, dispositioned by the developer.
-  Currently the known residual contains no such record — `2413`''s mirror provenance
-  is agent-class, so it falls under the automatic rule, not the gate.
+  5. Repair-on-discovery continues: any newly discovered instance of these classes
+  is fixed as found, not batched into a future sweep.
 
 
   ## Completion bar
 
 
-  - `local-issues validate-yaml` exits 0 on this store.
-
-  - No record carries a `remote_url` the live tracker does not confirm.
-
-  - No foreign-repo record remains, agent-minted or otherwise.
-
-  - Dispositions and any developer-directed deletions recorded in this ticket with
-  the date and the deciding instruction.
+  `local-issues validate-yaml` exits 0 on this store; no record carries a `remote_url`
+  the live tracker does not confirm; no cross-repo record remains. That bar, verified,
+  is the close — no further ceremony.
 
 
   ## Out of scope
 
 
-  - The `.opencode/.issues/` store''s own hygiene (deck-store ticket, never this one).
-
-  - Record `682`''s root-index entanglement (reported separately, awaiting its own
-  disposition).
+  `.opencode/.issues/` hygiene (deck store) • record `682` • source/deck content.
 
 
-  ## Verification evidence
-
-
-  `research/` beside this record: residual-list.tsv (the 423), repair-list.tsv, episode-2026-11-28.md,
-  validate-after.txt.
+  Evidence pointers: `research/residual-list.tsv`, `repair-list.tsv`, `episode-2026-11-28.md`,
+  `validate-after.txt`.
 
   '
 created_at: '2026-11-25T04:46:29+00:00'
-updated_at: '2026-11-30T04:22:24+00:00'
+updated_at: '2026-11-30T04:23:25+00:00'
 remote_url: https://github.com/michael-conrad/opencode-config/issues/380
