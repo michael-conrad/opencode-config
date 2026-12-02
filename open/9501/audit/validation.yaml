@@ -1,0 +1,22 @@
+# Validation record — export filename templating
+
+schema_version: 1
+issue: 9501
+
+scoping_analysis:
+  date: '2026-12-01'
+  change: output filename literal renamed to pubmed-{YYYY-MM-DD}.jsonl
+  verdict: targeted-delta
+  consumers:
+    - Fix shape (path-construction sentence)
+    - SC-1 (structural criterion naming output_path())
+    - SC-2 (behavioral criterion preserving prior dated files)
+
+rounds:
+  - round: 1
+    date: '2026-12-01'
+    kind: revision-validation
+    writer_self_pass: >
+      Applied the validation standards to the revised draft in own context;
+      no judgment-level defects found; mechanical-consistency items corrected
+      in place. Dispatch follows.
