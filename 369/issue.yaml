@@ -2,7 +2,6 @@ number: 369
 title: '[SPEC-FIX] git-workflow-cleanup: orchestrator pre-investigation reverses submodule-first
   ordering'
 labels:
-- needs-approval
 - spec-draft
 phase: null
 status: closed
@@ -355,6 +354,6 @@ body: '> **Full spec and artifacts: [`opencode-config/.issues/369/`](https://git
   section | Spec validation |
 
   '
-updated_at: '2026-08-30T18:07:58+00:00'
+updated_at: '2026-12-03T20:48:05+00:00'
 github_url: https://github.com/michael-conrad/opencode-config/issues/369
 remote_url: https://github.com/michael-conrad/opencode-config/issues/369
