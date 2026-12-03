@@ -1,5 +1,4 @@
 labels:
-- needs-approval
 - spec
 number: 224
 title: '[SPEC] Mandatory spec-provenance gate — specs not from spec-creation pipeline
@@ -7,3 +6,4 @@ title: '[SPEC] Mandatory spec-provenance gate — specs not from spec-creation p
 github_url: https://github.com/michael-conrad/opencode-config/issues/224
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/224
+updated_at: '2026-12-03T20:47:15+00:00'
