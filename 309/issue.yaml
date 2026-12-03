@@ -1,0 +1,8 @@
+title: '[SPEC-FIX] Test framework DB isolation — with-test-home, helpers.sh, and rogue
+  scripts write to production DB'
+status: open
+labels:
+- needs-approval
+body: ''
+created_at: '2026-12-03T20:38:49+00:00'
+updated_at: '2026-12-03T20:38:49+00:00'
