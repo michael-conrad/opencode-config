@@ -1,8 +1,8 @@
 labels:
 - SPEC-FIX
-- needs-approval
 number: 254
 title: '[SPEC-FIX] Add mandatory rebase-before-push gate to prevent stale branch development'
 github_url: https://github.com/michael-conrad/opencode-config/issues/254
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/254
+updated_at: '2026-12-03T20:48:04+00:00'
