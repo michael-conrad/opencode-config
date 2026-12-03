@@ -1,5 +1,4 @@
 labels:
-- needs-approval
 - spec
 number: 99
 title: '[SPEC] Auditor Clean-Room Integrity: Prior-Result Contamination, Biased Task
@@ -7,3 +6,4 @@ title: '[SPEC] Auditor Clean-Room Integrity: Prior-Result Contamination, Biased 
 github_url: https://github.com/michael-conrad/opencode-config/issues/99
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/99
+updated_at: '2026-12-03T20:47:24+00:00'
