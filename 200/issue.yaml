@@ -1,9 +1,9 @@
 labels:
 - SPEC-FIX
-- needs-approval
 number: 200
 title: '[SPEC-FIX] Decouple state tracking from design artifacts — remove STATUS markers
   from plans, move lifecycle manifest, labels advisory only, add checklist generation'
 github_url: https://github.com/michael-conrad/opencode-config/issues/200
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/200
+updated_at: '2026-12-03T20:47:39+00:00'
