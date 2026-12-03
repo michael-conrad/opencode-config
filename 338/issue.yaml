@@ -1,7 +1,24 @@
 title: '[SPEC-FIX] Add critical rule prohibiting gh pr merge to .opencode/AGENTS.md'
-status: open
-labels:
-- needs-approval
-body: ''
+status: closed
+labels: []
+body: "## Problem\n\nThe agent may attempt to run `gh pr merge` to merge pull requests.\
+  \ This command corrupts the opencode environment and crashes the agent process.\
+  \ There is no safeguard in `.opencode/AGENTS.md` preventing this.\n\n## Success\
+  \ Criteria\n\n- [ ] SC-1: `.opencode/AGENTS.md` contains a CRITICAL RULE section\
+  \ under the Boundaries section (or similar appropriate location) stating:\n  - NEVER\
+  \ run the command `gh pr merge`\n  - If a merge is needed, stop completely and ask\
+  \ the user to do it\n  - Executing `gh pr merge` will corrupt the environment and\
+  \ crash the process\n- [ ] SC-2: The rule is placed in a visible, prominent location\
+  \ in the file (e.g., under the `\U0001F6AB NEVER:` list in the Boundaries section,\
+  \ or as a standalone CRITICAL RULE block)\n\n## Evidence Type\n\n| ID | Evidence\
+  \ Type |\n|----|---------------|\n| SC-1 | `string` |\n| SC-2 | `string` |\n\n##\
+  \ Approach\n\n1. Read `.opencode/AGENTS.md` to find the appropriate insertion point\n\
+  2. Add a `# CRITICAL RULE` section (or integrate into the existing `\U0001F6AB NEVER:`\
+  \ list in the Boundaries section) with the `gh pr merge` prohibition\n3. Verify\
+  \ the rule is present and readable\n\n## Affected Files\n\n- `.opencode/AGENTS.md`\n\
+  \n## Root Cause\n\nThe agent has access to `gh pr merge` as a CLI command and may\
+  \ attempt to use it when a PR needs merging. This is destructive in the opencode\
+  \ environment and must be explicitly prohibited in agent-facing instructions."
 created_at: '2026-12-03T20:39:08+00:00'
-updated_at: '2026-12-03T20:39:08+00:00'
+updated_at: '2026-12-03T20:39:10+00:00'
+remote_url: https://github.com/michael-conrad/opencode-config/issues/338
