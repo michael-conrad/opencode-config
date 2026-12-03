@@ -1,8 +1,147 @@
 title: '[SPEC] Enforcement-Gated Contract Schema — standardized hand-off contracts
   with Z3-enforced gate_result, verifier identity, and evidence-type checking'
-status: open
-labels:
-- needs-approval
-body: ''
+status: closed
+labels: []
+body: "## Summary\n\nStandardize pipeline hand-off contracts with schema-enforced\
+  \ enforcement metadata (gate_result, verifier_identity, evidence_hash) and a Z3\
+  \ pre-dispatch gate that structurally validates contract integrity before every\
+  \ task() call. This replaces prose-interpreted status fields with machine-checkable\
+  \ tri-state gates, catching soft-passes (#1023, #1027), sycophancy (#920, #936),\
+  \ evidence type mismatches (#916), and self-certifying work state files (#1194,\
+  \ #1198) at the structural level.\n\n## Background\n\nThe current pipeline hand-off\
+  \ contracts carry routing metadata (sub-agent, phase, file) but zero enforcement\
+  \ metadata. The `status: DONE | BLOCKED | DONE_WITH_CONCERNS | OVERFLOW` field is\
+  \ prose-interpreted, not schema-enforced. No `gate_result`, `verifier_identity`,\
+  \ or `evidence_hash` fields exist. As a result:\n\n1. **Orchestrator soft-passes\
+  \ FAIL** (#1023, #1027) — a sub-agent returning `DONE_WITH_CONCERNS` is treated\
+  \ as PASS because the orchestrator reads prose, not schema\n2. **Z3 validates step\
+  \ position only** (#1021) — Z3 confirms the right step transitioned, but never whether\
+  \ the transition produced a valid artifact\n3. **Single-agent audits produce sycophancy**\
+  \ (#920, #936) — a single `general` auditor evaluating a sub-agent from the same\
+  \ family produces consensus bias; no verifier identity check exists\n4. **Cross-reference\
+  \ invalidation is a soft flag** (#1189) — a \"warn but proceed\" pattern that is\
+  \ structurally unenforceable\n5. **Behavioral evidence type mismatch not caught\
+  \ at hand-off** (#916) — structural evidence submitted for behavioral SCs passes\
+  \ because no type-checking gate exists at the boundary\n6. **Work state files are\
+  \ self-certifying prose** (#1194, #1198) — a sub-agent reports \"verification complete\"\
+  \ and the orchestrator trusts the prose without structural evidence\n\n## Design\n\
+  \n### Part 1: Standard Hand-Off Contract Schema\n\nEvery pipeline stage transition\
+  \ produces a YAML contract with mandatory enforcement fields:\n\n```yaml\ncontract:\n\
+  \  phase: <phase-name>\n  source_step: <step-id>\n  target_step: <step-id>\n  gate:\n\
+  \    gate_result: PASS | FAIL | BLOCKED       # NEVER advisory, NEVER unset\n  \
+  \  verdict_source: <auditor-id | sub-agent-id>  # resolves to dispatched sub-agent\
+  \ type\n    artifact_hashes:                          # evidence paths + hashes,\
+  \ mandatory for behavioral SCs\n      - path: ./tmp/behavioral-evidence-SC-3.log\n\
+  \        sha256: abc123...\n  evidence_types:                            # per-SC\
+  \ evidence type, for mismatch detection\n    - sc_id: SC-3\n      declared_type:\
+  \ behavioral\n      actual_type: behavioral\n  routing:\n    next_dispatches: [<step-id>,\
+  \ ...]\n    reroute_on_blocked: <step-id>            # explicit failover target\n\
+  \    max_retries: 3\n```\n\nFields `gate.gate_result`, `gate.verdict_source`, and\
+  \ `gate.artifact_hashes` are **REQUIRED**. If any is missing or null, the contract\
+  \ is structurally invalid.\n\nThe `gate_result` field replaces the prose `status:\
+  \ DONE | BLOCKED` pattern with a schema-enforced tri-state that Z3 can inspect structurally.\
+  \ The `verdict_source` field resolves to the dispatched sub-agent's type family\
+  \ (e.g., `deepseek-flash`, `gemma4`, `qwen3.5`), enabling downstream verification\
+  \ that the correct auditor type produced the verdict. The `artifact_hashes` field\
+  \ pins behavioral evidence to their SHA256 hashes, preventing evidence deletion\
+  \ while the contract is active.\n\nContract files are written to `./tmp/contracts/<phase>-<step-id>.yaml`\
+  \ and managed by the orchestrator's state file system. Each contract file corresponds\
+  \ to exactly one pipeline transition.\n\n### Part 2: Z3 Gate Transition — Mandatory\
+  \ Pre-Dispatch\n\nBefore every `task()` call for the next pipeline step, the orchestrator\
+  \ MUST:\n\n1. Read the previous step's hand-off contract YAML from `./tmp/contracts/`\n\
+  2. Call `solve check` with a contract-validation theorem that tests:\n   - `gate.gate_result\
+  \ == PASS` — FAIL or BLOCKED prevents transition SAT\n   - `artifact_hashes` non-empty\
+  \ for every behavioral SC in `evidence_types[]` — missing evidence prevents SAT\n\
+  \   - `verdict_source` matches the authorized auditor type for that pipeline step\
+  \ — type mismatch prevents SAT\n   - No `evidence_types[].declared_type != actual_type`\
+  \ — EVIDENCE_TYPE_MISMATCH prevents SAT\n3. Only if `solve check` returns SAT: proceed\
+  \ to the next `task()` call\n4. If UNSAT: the orchestrator MUST NOT dispatch. Remediation\
+  \ path: dispatch researcher sub-agent with the unsat core as context.\n\nThis is\
+  \ NOT a commit hook. It is a pre-dispatch gate in the orchestrator's loop. No hooks,\
+  \ no bypass surface. The Z3 theorem is defined in `.opencode/skills/solve/theorems/contract-validation.py`\
+  \ and loaded by the `solve` skill's `check` command.\n\n**Theorem structure:**\n\
+  \n```\nTheorem: contract-validated\n  Premises:\n    contract.gate.gate_result ∈\
+  \ {PASS}\n    ∀ sc ∈ contract.evidence_types where sc.declared_type = behavioral:\n\
+  \      ∃ hash ∈ contract.gate.artifact_hashes\n    contract.gate.verdict_source\
+  \ ∈ allowed_verdict_sources(step)\n    ¬∃ mismatch ∈ contract.evidence_types:\n\
+  \      mismatch.declared_type ≠ mismatch.actual_type\n  Conclusion:\n    transition_allowed(contract.source_step,\
+  \ contract.target_step)\n```\n\n### Part 3: Verifier Identity at Dispatch Table\
+  \ Level\n\nEvery dispatch table row in every SKILL.md MUST include an `auditor_type`\
+  \ field:\n\n```yaml\ntasks:\n  - step: spec-audit\n    dispatch: sub-task\n    auditor_type:\
+  \ dual_cross_family   # maps to resolve-models result contract\n    subagent_type:\
+  \ from_resolve       # resolved per adversarial-audit DISPATCH_GATE\n```\n\nThe\
+  \ `verdict_source` in the hand-off contract is set to the dispatched sub-agent's\
+  \ type family (e.g., `deepseek-flash`, `gemma4`, `qwen3.5`). Z3 rejects SAT if `verdict_source`\
+  \ doesn't match the dispatch table's `auditor_type` requirement.\n\nThis catches\
+  \ #1019/#1020 at the structural level: routing a `general` sub-agent to step 10\
+  \ (which requires `dual_cross_family`) produces a verdict_source mismatch detected\
+  \ by Z3 before dispatch.\n\n### Part 4: Contract Schema Linter (Pre-Dispatch Gate,\
+  \ Not Hook)\n\nA `skildeck contract lint` subcommand that validates every contract\
+  \ YAML against the schema. Runs as a pre-dispatch gate in the orchestrator's `task()`\
+  \ loop (same call as Z3 check). Validates:\n\n- All required fields present (`gate.gate_result`,\
+  \ `gate.verdict_source`, `gate.artifact_hashes`)\n- `gate_result` is one of PASS/FAIL/BLOCKED\
+  \ (not null, not \"advisory\", not \"warning\")\n- `artifact_hashes` paths resolve\
+  \ to existing files\n- Every behavioral SC in `evidence_types[]` has a corresponding\
+  \ `artifact_hashes` entry\n- No evidence type mismatch (declared vs actual)\n\n\
+  The linter exits non-zero on structural invalidity. Non-zero exit = no dispatch.\
+  \ The linter is added to the `skildeck` tool and invoked by the orchestrator's dispatch\
+  \ loop before the Z3 theorem check.\n\n## Supersession Map\n\n| Issue | Supersession\
+  \ Type | Action |\n|-------|------------------|--------|\n| #1023 | Full | Close\
+  \ — contract schema enforces gate_result, no soft-pass possible |\n| #1027 | Full\
+  \ | Close — same root cause, fixed by schema-enforced gate_result |\n| #1021 | Full\
+  \ | Close — Z3 now validates artifact content via contract theorem |\n| #936 | Full\
+  \ | Close — verifier identity check prevents single-agent consensus |\n| #1189 |\
+  \ Full | Close — cross-reference invalidation now produces BLOCKED, not soft flag\
+  \ |\n| #1194 | Full | Close — work state files replaced by schema-enforced contracts\
+  \ |\n| #951 | Full | Close — contract schema provides the standard format these\
+  \ issues requested |\n| #1198 | Partial | Retitle to \"Contract-to-state wiring\"\
+  \ — only the wiring between contract and state file remains |\n| #909 | Partial\
+  \ | Add enforcement fields to per-step contracts — step structure unchanged, enforcement\
+  \ fields added |\n| #955 | Partial | Standard schema replaces custom per-skill contracts\
+  \ — skill-specific fields remain |\n| #954 | Partial | Frugal contract + solve gate\
+  \ — size limits still apply, enforcement adds ~5 fields |\n| #1213 | Partial | Merge\
+  \ into contract schema linter — the linter subsumes the schema validation concern\
+  \ |\n| #1019/#1020 | Partial | Dispatch routing still needs fix at source, but verifier\
+  \ identity catches it downstream |\n| #1013 | Partial | artifact_hash protects evidence\
+  \ at hand-off boundary — deletion fix at cleanup remains separate |\n| #912 | Partial\
+  \ | Coherence checking remains pre-dispatch — contract gates on evidence types |\n\
+  | #920 | Partial | Sycophancy audit remains independent — structural contracts reduce\
+  \ bias surface |\n\n## Success Criteria\n\n| ID | Criterion | Evidence Type | Verification\
+  \ Method |\n|----|-----------|---------------|---------------------|\n| SC-1 | Hand-off\
+  \ contract standard schema defined and enforced | `string + semantic` | grep for\
+  \ `gate_result`, `verdict_source`, `artifact_hashes` fields in skill files + sub-agent\
+  \ reads contract schema definition |\n| SC-2 | Z3 gate transition mandatory before\
+  \ every task() dispatch | `behavioral` | opencode-cli run → stderr assertion shows\
+  \ `solve check` called before dispatch |\n| SC-3 | gate_result = FAIL or BLOCKED\
+  \ prevents task() dispatch (Z3 UNSAT) | `behavioral` | opencode-cli run with scenario:\
+  \ FAIL contract → Z3 returns UNSAT → no dispatch |\n| SC-4 | Missing artifact_hashes\
+  \ for behavioral SC prevents dispatch | `behavioral` | opencode-cli run with scenario:\
+  \ empty hashes → Z3 returns UNSAT → no dispatch |\n| SC-5 | verdict_source mismatch\
+  \ against dispatch table auditor_type prevents dispatch | `behavioral` | opencode-cli\
+  \ run with scenario: wrong auditor type → Z3 returns UNSAT → no dispatch |\n| SC-6\
+  \ | Evidence type mismatch detected at hand-off boundary | `behavioral` | opencode-cli\
+  \ run with scenario: EVIDENCE_TYPE_MISMATCH in contract → lint FAIL → no dispatch\
+  \ |\n| SC-7 | Contract schema linter runs as pre-dispatch gate, not hook | `string`\
+  \ | grep for `skildeck contract lint` invocation in pipeline task files (not in\
+  \ hooks/) |\n| SC-8 | Superseded issues closed, partially superseded revised with\
+  \ scope comments | `structural` | GitHub issue state verification for each superseded\
+  \ issue (closed or relabeled) |\n| SC-9 | All dispatch table rows have auditor_type\
+  \ field | `string` | grep for `auditor_type:` in all SKILL.md files — every dispatch\
+  \ row has it |\n| SC-10 | Contract schema lint validates all required fields present\
+  \ | `behavioral` | opencode-cli run with scenario: missing `gate_result` → lint\
+  \ exits non-zero → no dispatch |\n| SC-11 | REPLACED artifact_hash prevents evidence\
+  \ deletion at hand-off: behavioral evidence artifacts protected from deletion until\
+  \ after gate_result read | `behavioral` | opencode-cli run: verify tool refuses\
+  \ deletion of artifact_hashes-pinned files while contract is unresolved (gate_result\
+  \ not yet consumed by downstream step) |\n\nNote: SC-11 replaces the #1013 concern\
+  \ at the hand-off boundary level (artifact hash protects evidence from deletion\
+  \ while contract is active). The separate deletion-at-cleanup issue remains for\
+  \ post-PR-merge cleanup.\n\n## Non-Goals\n\n- Not changing the 14-step pipeline\
+  \ structure (#909 structure remains)\n- Not replacing trigger dispatch tables (#1210\
+  \ is separate)\n- Not replacing DISPATCH_GATE protocol (#1199 is separate)\n- Not\
+  \ replacing plan writer dispatch table format (#1214 is separate)\n- Not a commit\
+  \ hook — pre-dispatch gate only\n- Not replacing sycophancy audit (#920 remains\
+  \ independent)"
 created_at: '2026-12-03T20:37:46+00:00'
-updated_at: '2026-12-03T20:37:46+00:00'
+updated_at: '2026-12-03T20:37:48+00:00'
+remote_url: https://github.com/michael-conrad/opencode-config/issues/197
