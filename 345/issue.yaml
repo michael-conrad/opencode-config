@@ -1,7 +1,72 @@
 title: '[SPEC] Phase 2: Add decomposition criteria to spec-creation validate'
-status: open
-labels:
-- needs-approval
-body: ''
+status: closed
+labels: []
+body: '## Problem
+
+
+  spec-creation''s validate task does not check whether SCs are properly decomposed
+  to atomic work units. Monolithic SCs pass through to plan creation and implementation,
+  where defects are more expensive to fix.
+
+
+  ## Success Criteria
+
+
+  | ID | Criterion | Evidence Type | Verification Method |
+
+  |----|-----------|---------------|---------------------|
+
+  | SC-1 | `spec-creation/tasks/validate.md` includes inline decomposition criteria
+  checklist for 4 spec-level criteria: atomicity, single deliverable, binary verifiability,
+  PR-gate viability | string | grep for each criterion in validate.md |
+
+  | SC-2 | Each criterion uses imperative binary decision tree format with explicit
+  PASS/FAIL branches (not prose guidance) | string | grep for PASS/FAIL branching
+  |
+
+  | SC-3 | Atomicity check includes trigger-word sub-check (and, or, comma-separated
+  lists → FAIL) | string | grep for trigger word sub-check |
+
+  | SC-4 | Binary verifiability check includes disjunctive pattern sub-check (either/or,
+  alternatively, one of → FAIL) and vague term sub-check (should, could, ideally,
+  as appropriate → FAIL) | string | grep for disjunctive and vague term sub-checks
+  |
+
+  | SC-5 | PR-gate viability check references meta RED/GREEN principle | string |
+  grep for RED/GREEN reference |
+
+  | SC-6 | Inline copy includes cross-reference comment: ''See audit/reference/decomposition-criteria.md
+  for master definition'' | string | grep for cross-reference |
+
+  | SC-7 | Decomposition check is skipped (not evaluated) when spec has exactly 1
+  SC AND 1 affected file | string | grep for trigger condition |
+
+  | SC-8 | Behavioral test: spec with monolithic SC containing ''and'' submitted to
+  validate returns FAIL with correct reason | behavioral | opencode run with assertion
+  |
+
+  | SC-9 | Behavioral test: spec with single atomic SC submitted to validate returns
+  PASS for decomposition criteria | behavioral | opencode run with assertion |
+
+
+  ## Approach
+
+
+  Edit `spec-creation/tasks/validate.md` to add a new ''Decomposition Criteria'' section
+  after existing validation checks. The section is a structured checklist with binary
+  PASS/FAIL branching. Entry condition: skip if spec has 1 SC AND 1 affected file.
+
+
+  ## Affected Files
+
+
+  - `spec-creation/tasks/validate.md` (edit)
+
+
+  ## Dependencies
+
+
+  Depends on Phase 1 PR (#342) being merged (master reference file must exist).'
 created_at: '2026-12-03T20:39:25+00:00'
-updated_at: '2026-12-03T20:39:25+00:00'
+updated_at: '2026-12-03T20:39:27+00:00'
+remote_url: https://github.com/michael-conrad/opencode-config/issues/345
