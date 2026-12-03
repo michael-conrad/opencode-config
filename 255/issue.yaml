@@ -1,9 +1,9 @@
 labels:
 - SPEC-FIX
-- needs-approval
 number: 255
 title: '[SPEC-FIX] Reorder pre-work steps — submodule sync must precede feature branch
   creation'
 github_url: https://github.com/michael-conrad/opencode-config/issues/255
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/255
+updated_at: '2026-12-03T20:47:25+00:00'
