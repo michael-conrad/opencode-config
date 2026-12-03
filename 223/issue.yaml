@@ -1,5 +1,4 @@
 labels:
-- needs-approval
 - spec
 number: 223
 title: '[SPEC] Mandatory spec-audit on first encounter — specs not from spec-creation
@@ -7,3 +6,4 @@ title: '[SPEC] Mandatory spec-audit on first encounter — specs not from spec-c
 github_url: https://github.com/michael-conrad/opencode-config/issues/223
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/223
+updated_at: '2026-12-03T20:47:47+00:00'
