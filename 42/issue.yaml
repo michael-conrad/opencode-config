@@ -1,0 +1,8 @@
+title: '[SPEC-FIX] Remove duplicate plugin injections that opencode-cli already provides
+  natively'
+status: open
+labels:
+- needs-approval
+body: ''
+created_at: '2026-12-03T20:37:35+00:00'
+updated_at: '2026-12-03T20:37:35+00:00'
