@@ -1,9 +1,8 @@
-labels:
-- needs-approval
-- '[SPEC-FIX]'
+labels: []
 number: 203
 title: '[SPEC-FIX] Fix Persona identity framing, add unified checklists, add solve/plan
   tool steps to spec-creation and writing-plans skill cards'
 github_url: https://github.com/michael-conrad/opencode-config/issues/203
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/203
+updated_at: '2026-12-03T20:47:33+00:00'
