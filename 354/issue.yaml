@@ -1,8 +1,256 @@
 title: '[SPEC] Agent Should Prefer SQLite DB Export (session.yaml / timeline.yaml)
   Over stdio/stderr for Behavioral Test Analysis'
-status: open
-labels:
-- needs-approval
-body: ''
+status: closed
+labels: []
+body: '> **Full spec and artifacts: [`#2162`](https://github.com/michael-conrad/opencode-config/tree/issues-data/2162)**
+  — this issue is a condensed exec summary; the authoritative spec lives in the `issues-data`
+  branch.
+
+  >
+
+  > **Local artifacts:** `.issues/2162/` — implementation plan, card catalogue, dependency
+  contracts, research, designs, audit findings
+
+
+  ## Objective
+
+
+  Migrate behavioral test assertion helpers from stderr/stdout grep to SQLite-based
+  evidence from `session.yaml` (exported from the `part` and `event` tables), making
+  behavioral test analysis reliable, deterministic, and structured.
+
+
+  ## Background
+
+
+  The behavioral testing infrastructure currently relies on stdio and stderr outputs
+  for tool call detection, skill dispatch detection, and semantic analysis. These
+  are unreliable because LLM output is non-deterministic, tool call strings appear
+  inconsistently in stderr, and flat text lacks the structured data (timing, status,
+  arguments) available in the SQLite `part` table.
+
+
+  The infrastructure already exports the SQLite DB as `session.yaml` during behavioral
+  test runs via `__export_sqlite_to_yaml()`, and `session-to-timeline` processes it
+  into structured `timeline.yaml`. However, the assertion helpers (`assert_tool_calls_made`,
+  `assert_skill_called`, `assert_semantic`) still use stderr/stdout grep instead of
+  querying the structured YAML.
+
+
+  ## Not Included
+
+
+  - Changes to `assert_stderr_pattern_present` / `assert_stderr_pattern_absent` —
+  these are string-level helpers for non-behavioral SCs and remain unchanged
+
+  - Changes to `assert_forbidden_pattern_absent` / `assert_required_pattern_present`
+  — same rationale
+
+  - Removal of stderr-based helpers — they remain as fallback for backward compatibility
+
+  - Changes to the SQLite schema or `__export_sqlite_to_yaml` internals — only the
+  `event` table export needs verification
+
+
+  ## Success Criteria
+
+
+  | ID | Criterion | Evidence Type | Verification Method |
+
+  |----|-----------|---------------|---------------------|
+
+  | SC-1 | `session-to-timeline` gains a `--count-tool-calls` mode that counts tool
+  calls of a given name from `session.yaml` (or `timeline.yaml` if already processed)
+  — accepts tool name as argument, returns integer count | `behavioral` | `opencode
+  run` with SQLite-based assertion |
+
+  | SC-2 | `session-to-timeline` gains a `--detect-skill` mode that detects whether
+  a given skill was dispatched (looks for task() calls with the skill name in tool
+  call input) from `session.yaml` | `behavioral` | `opencode run` with SQLite-based
+  assertion |
+
+  | SC-3 | `session-to-timeline` falls back to the `event` table when `part` table
+  is empty or absent | `behavioral` | Test with fixture session.yaml that has empty
+  part table |
+
+  | SC-4 | `assert_tool_calls_made` in `helpers.sh` gains an alternative code path:
+  if `session.yaml` exists at `$BEHAVIOR_EVIDENCE_DIR/session.yaml`, query it via
+  `session-to-timeline --count-tool-calls` instead of grepping stderr. Falls back
+  to stderr grep if `session.yaml` does not exist. | `behavioral` | Behavioral test
+  that triggers tool calls and verifies count via session.yaml path |
+
+  | SC-5 | `assert_skill_called` in `helpers.sh` gains an alternative code path: if
+  `session.yaml` exists, query via `session-to-timeline --detect-skill` instead of
+  grepping stderr. Falls back to stderr grep if `session.yaml` does not exist. | `behavioral`
+  | Behavioral test that dispatches a skill and verifies detection via session.yaml
+  |
+
+  | SC-6 | `assert_semantic` in `helpers.sh` sends `timeline.yaml` and `session.yaml`
+  to the clean-room inspector alongside `stdout.log`/`stderr.log` (or replaces them
+  if structured data is sufficient) — the inspector receives ALL available evidence
+  | `behavioral` | Behavioral test that verifies inspector receives structured data
+  |
+
+  | SC-7 | `behavioral-test-evaluation.md` (verification-before-completion task) is
+  updated to document `session.yaml`/`timeline.yaml` as the PRIMARY evidence source
+  for behavioral SC evaluation | `string` | Grep for "PRIMARY" and "session.yaml"
+  in the file |
+
+  | SC-8 | `cross-validate.md` (audit task) is updated to verify that behavioral SC
+  verdicts reference SQLite-based evidence (`session.yaml` or `timeline.yaml`) from
+  `$BEHAVIOR_EVIDENCE_DIR` — stderr-only verdicts are flagged as `EVIDENCE_TYPE_MISMATCH`
+  | `behavioral` | Behavioral test that verifies cross-validate flags stderr-only
+  evidence |
+
+  | SC-9 | A migration guide is added to `.opencode/tests-v2/behaviors/MIGRATION.md`
+  documenting which helpers are deprecated (stderr-based), which are preferred (SQLite-based),
+  and the migration path for existing tests | `string` | Grep for "MIGRATION.md" and
+  verify required sections exist |
+
+  | SC-10 | Backward compatibility: all existing behavioral tests that use stderr-based
+  helpers continue to pass unchanged | `behavioral` | Run existing behavioral tests
+  and confirm they pass |
+
+  | SC-11 | The `session-to-timeline` tool handles the case where `session.yaml` exists
+  but `part` table is empty (no tool calls recorded) — returns empty results gracefully,
+  not an error | `behavioral` | Test with empty-part fixture |
+
+  | SC-12 | The `session-to-timeline` tool detects whether it''s reading a `session.yaml`
+  that was exported from the `part` table vs the `event` table and reports which source
+  was used in its output | `string` | Grep for source annotation in output |
+
+  | SC-13 | `__export_sqlite_to_yaml` in `helpers.sh` is confirmed to correctly export
+  ALL tables including `event` (check if it already does; if not, add event table
+  export) | `behavioral` | Verify exported session.yaml contains event table data
+  |
+
+
+  ## Requirements
+
+
+  1. The system SHALL add a `--count-tool-calls <tool_name>` argument to `session-to-timeline`
+  that reads `session.yaml`, filters `part` entries by `data.tool` matching the tool
+  name, and returns an integer count.
+
+  2. The system SHALL add a `--detect-skill <skill_name>` argument to `session-to-timeline`
+  that reads `session.yaml`, looks for `task()` tool calls whose input contains the
+  skill name, and returns yes/no.
+
+  3. The system SHALL fall back to the `event` table in `session-to-timeline` when
+  the `part` table is empty or absent.
+
+  4. The system SHALL add an alternative code path to `assert_tool_calls_made` in
+  `helpers.sh` that queries `session.yaml` via `session-to-timeline --count-tool-calls`
+  when `session.yaml` exists, falling back to stderr grep otherwise.
+
+  5. The system SHALL add an alternative code path to `assert_skill_called` in `helpers.sh`
+  that queries `session.yaml` via `session-to-timeline --detect-skill` when `session.yaml`
+  exists, falling back to stderr grep otherwise.
+
+  6. The system SHALL update `assert_semantic` in `helpers.sh` to send `session.yaml`
+  and `timeline.yaml` to the clean-room inspector alongside `stdout.log` and `stderr.log`.
+
+  7. The system SHALL update `behavioral-test-evaluation.md` to document `session.yaml`/`timeline.yaml`
+  as the PRIMARY evidence source for behavioral SC evaluation.
+
+  8. The system SHALL update `cross-validate.md` to verify that behavioral SC verdicts
+  reference SQLite-based evidence and flag stderr-only verdicts as `EVIDENCE_TYPE_MISMATCH`.
+
+  9. The system SHALL create `.opencode/tests-v2/behaviors/MIGRATION.md` documenting
+  deprecated and preferred helpers with migration paths.
+
+  10. The system SHALL maintain backward compatibility: all existing stderr-based
+  behavioral tests SHALL continue to pass unchanged.
+
+  11. The system SHALL handle empty `part` table gracefully in `session-to-timeline`
+  — returning empty results, not an error.
+
+  12. The system SHALL annotate `session-to-timeline` output with the source table
+  (`part` or `event`) used for data extraction.
+
+  13. The system SHALL verify that `__export_sqlite_to_yaml` exports the `event` table
+  (adding it if missing).
+
+
+  ## Items
+
+
+  | # | SC | Description |
+
+  |---|----|-------------|
+
+  | 1 | SC-1 | Add `--count-tool-calls` to `session-to-timeline` |
+
+  | 2 | SC-2 | Add `--detect-skill` to `session-to-timeline` |
+
+  | 3 | SC-3 | Add `event` table fallback to `session-to-timeline` |
+
+  | 4 | SC-4 | Add SQLite-based code path to `assert_tool_calls_made` |
+
+  | 5 | SC-5 | Add SQLite-based code path to `assert_skill_called` |
+
+  | 6 | SC-6 | Add structured data to `assert_semantic` inspector input |
+
+  | 7 | SC-7 | Update `behavioral-test-evaluation.md` for PRIMARY evidence |
+
+  | 8 | SC-8 | Update `cross-validate.md` for SQLite evidence check |
+
+  | 9 | SC-9 | Create `MIGRATION.md` |
+
+  | 10 | SC-10 | Verify backward compatibility |
+
+  | 11 | SC-11 | Handle empty `part` table gracefully |
+
+  | 12 | SC-12 | Add source table annotation to output |
+
+  | 13 | SC-13 | Verify/ensure `event` table export |
+
+
+  ## Dependencies
+
+
+  - Pre-spec inspection (completed) — confirmed session.yaml is already exported,
+  helpers.sh is the primary target, session-to-timeline needs new capabilities
+
+  - Research card consultation (completed) — no relevant research cards found
+
+  - Analytical artifacts (completed) — blast radius, concern map, code path inventory,
+  cross-cutting matrix, interface compatibility, state analysis, testability assessment,
+  pipeline readiness all generated
+
+
+  ## Traceability
+
+
+  | Requirement | SCs | Phase |
+
+  |-------------|-----|-------|
+
+  | R1 (--count-tool-calls) | SC-1 | Phase 1 |
+
+  | R2 (--detect-skill) | SC-2 | Phase 1 |
+
+  | R3 (event table fallback) | SC-3, SC-11 | Phase 1 |
+
+  | R4 (assert_tool_calls_made SQLite path) | SC-4 | Phase 2 |
+
+  | R5 (assert_skill_called SQLite path) | SC-5 | Phase 2 |
+
+  | R6 (assert_semantic structured data) | SC-6 | Phase 2 |
+
+  | R7 (behavioral-test-evaluation.md update) | SC-7 | Phase 3 |
+
+  | R8 (cross-validate.md update) | SC-8 | Phase 3 |
+
+  | R9 (MIGRATION.md) | SC-9 | Phase 3 |
+
+  | R10 (backward compatibility) | SC-10 | Phase 4 |
+
+  | R11 (empty part table) | SC-11 | Phase 1 |
+
+  | R12 (source annotation) | SC-12 | Phase 1 |
+
+  | R13 (event table export) | SC-13 | Phase 1 |'
 created_at: '2026-12-03T20:39:51+00:00'
-updated_at: '2026-12-03T20:39:51+00:00'
+updated_at: '2026-12-03T20:39:53+00:00'
+remote_url: https://github.com/michael-conrad/opencode-config/issues/354
