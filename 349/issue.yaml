@@ -1,8 +1,78 @@
 title: '[SPEC] #2139 — Flatten verify-authorization: delete broken task card, move
   dispatch sequence to SKILL.md TDT'
-status: open
-labels:
-- needs-approval
-body: ''
+status: closed
+labels: []
+body: "## Problem\n\nThe `approval-gate-scope` skill's `verify-authorization.md` task\
+  \ card tells a sub-agent to orchestrate a multi-step dispatch sequence by calling\
+  \ `task()` on sub-sub-agents. Sub-agents in this environment do NOT have access\
+  \ to the `task()` tool — they are leaf-level executors. This is a structural category\
+  \ error: a file that orchestrates multiple `task()` calls cannot live in `tasks/`\
+  \ because task cards are for sub-agents, and sub-agents cannot dispatch.\n\nThe\
+  \ sub-task files in `verify-authorization/` (11 files) are already correctly structured\
+  \ as leaf-level procedures. They are not the problem.\n\n## Success Criteria\n\n\
+  | ID | Criterion | Evidence Type | Verification Method |\n|----|-----------|---------------|-------------------|\n\
+  | SC-1 | `verify-authorization.md` task card is deleted | `structural` | `test !\
+  \ -f .opencode/skills/approval-gate-scope/tasks/verify-authorization.md` |\n| SC-2\
+  \ | `work-state-schema.md` is deleted (no longer needed — orchestrator reads result\
+  \ contracts directly) | `structural` | `test ! -f .opencode/skills/approval-gate-scope/enforcement/work-state-schema.md`\
+  \ |\n| SC-3 | SKILL.md TDT `\"verify authorization\"` entry has `Dispatch: orchestrator`\
+  \ with `dispatch_sequence` listing all 11 sub-steps | `string` | grep for `orchestrator`\
+  \ and `dispatch_sequence` in SKILL.md TDT |\n| SC-4 | All 11 sub-task files in `verify-authorization/`\
+  \ are preserved | `structural` | `ls verify-authorization/` returns 11 files |\n\
+  | SC-5 | No sub-task file contains `Work State I/O` heading (replaced with `Result\
+  \ Contract` section) | `string` | grep returns 0 matches for `Work State I/O` in\
+  \ `verify-authorization/` |\n| SC-6 | No sub-task file references `work.md` (work\
+  \ state file eliminated) | `string` | grep returns 0 matches for `work\\.md` in\
+  \ `verify-authorization/` |\n| SC-7 | Cross-references to `verify-authorization.md`\
+  \ in other files are updated to point to correct new locations | `string` | grep\
+  \ for `verify-authorization.md` in cross-referencing files returns 0 matches |\n\
+  | SC-8 | `verify-blockers.md` and `verify-sub-issues.md` no longer read work state\
+  \ file | `string` | grep for `work.md` in these files returns 0 matches |\n| SC-9\
+  \ | Orchestrator dispatches verify-authorization sub-steps as individual `task()`\
+  \ calls (not as a single sub-agent that calls `task()`) | `behavioral` | `assert_semantic`\
+  \ on behavioral test output |\n| SC-10 | No sub-agent ever calls `task()` — all\
+  \ sub-agents are leaf-level executors | `behavioral` | `assert_stderr_pattern_absent_all_models\
+  \ \"task(\"` |\n\n## Approach\n\n### Delete\n\n1. `skills/approval-gate-scope/tasks/verify-authorization.md`\
+  \ — The broken task card that tells sub-agents to call `task()`. Its purpose is\
+  \ replaced by the SKILL.md TDT dispatch sequence.\n2. `skills/approval-gate-scope/enforcement/work-state-schema.md`\
+  \ — No longer needed. The orchestrator reads result contracts directly from sub-agents.\
+  \ No shared work state file is required.\n\n### Modify\n\n3. `skills/approval-gate-scope/SKILL.md`\
+  \ — Update the TDT entry for `\"verify authorization\"`:\n   - Change `Dispatch`\
+  \ from `sub-task` to `orchestrator`\n   - Add `dispatch_sequence` listing all 11\
+  \ sub-steps with path-selection conditions\n   - Remove `work-state-schema.md` from\
+  \ Enforcement Modules table\n   - Update DISPATCH_GATE section to reflect orchestrator-dispatched\
+  \ individual sub-steps\n\n4. All 11 sub-task files in `verify-authorization/` —\
+  \ Replace `Work State I/O` sections with `Result Contract` sections. Each sub-task\
+  \ already returns a result contract; the Work State I/O section was redundant.\n\
+  \n5. `skills/approval-gate/SKILL.md` — Update 4 canonical dispatch strings that\
+  \ reference `verify-authorization.md` (verify-authorization, apply-label, revision-revocation,\
+  \ bug-discovery-protocol).\n\n6. Cross-referencing files — Update stale references\
+  \ to `verify-authorization.md`:\n   - `000-critical-rules.md` → point to SKILL.md\
+  \ TDT\n   - `reconcile-issue-graph.md` → point to `sub-issue-verification.md`\n\
+  \   - `verify-closed-issue.md` → point to `sub-issue-verification.md`\n   - `verify-qa-mode.md`\
+  \ → point to SKILL.md TDT\n   - `screen-issue-gate2.md` → point to `scope-auto-resolve.md`\n\
+  \n7. `verify-blockers.md` and `verify-sub-issues.md` — Remove work state file reads.\
+  \ Authorization state and phase tracking come from orchestrator-passed context,\
+  \ not work state file.\n\n### Preserve\n\n8. All 11 sub-task files in `verify-authorization/`\
+  \ — Content preserved. Only Work State I/O sections removed and replaced with Result\
+  \ Contract sections.\n\n## Affected Files\n\n### Deleted\n- `skills/approval-gate-scope/tasks/verify-authorization.md`\n\
+  - `skills/approval-gate-scope/enforcement/work-state-schema.md`\n\n### Modified\n\
+  - `skills/approval-gate-scope/SKILL.md`\n- `skills/approval-gate-scope/tasks/verify-authorization/scope-auto-resolve.md`\n\
+  - `skills/approval-gate-scope/tasks/verify-authorization/item-decomposition-check.md`\n\
+  - `skills/approval-gate-scope/tasks/verify-authorization/sc-traceability-check.md`\n\
+  - `skills/approval-gate-scope/tasks/verify-authorization/sub-issue-verification.md`\n\
+  - `skills/approval-gate-scope/tasks/verify-authorization/spec-to-plan-cascade.md`\n\
+  - `skills/approval-gate-scope/tasks/verify-authorization/verify-codebase.md`\n-\
+  \ `skills/approval-gate-scope/tasks/verify-authorization/verify-blockers.md`\n-\
+  \ `skills/approval-gate-scope/tasks/verify-authorization/verify-closed-issue-main.md`\n\
+  - `skills/approval-gate-scope/tasks/verify-authorization/verify-already-implemented.md`\n\
+  - `skills/approval-gate-scope/tasks/verify-authorization/auto-dispatch.md`\n- `skills/approval-gate-scope/tasks/verify-blockers.md`\n\
+  - `skills/approval-gate-scope/tasks/verify-sub-issues.md`\n- `skills/approval-gate/SKILL.md`\n\
+  - `guidelines/000-critical-rules.md`\n- `skills/approval-gate-scope/tasks/reconcile-issue-graph.md`\n\
+  - `skills/approval-gate-scope/tasks/verify-closed-issue.md`\n- `skills/approval-gate-scope/tasks/verify-qa-mode.md`\n\
+  - `skills/approval-gate-scope/tasks/screen/screen-issue-gate2.md`\n\n### Preserved\
+  \ (no content changes)\n- `skills/approval-gate-scope/tasks/verify-authorization/gap-fill-cascade.md`\
+  \ (already has correct Result Contract — no Work State I/O)"
 created_at: '2026-12-03T20:39:37+00:00'
-updated_at: '2026-12-03T20:39:37+00:00'
+updated_at: '2026-12-03T20:39:38+00:00'
+remote_url: https://github.com/michael-conrad/opencode-config/issues/349
