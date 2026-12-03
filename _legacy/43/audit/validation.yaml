@@ -1,7 +1,6 @@
 artifact: validation
 round: 1
 verdict: fail
----
 round: 2
 verdict: partial
 findings:
