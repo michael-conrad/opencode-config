@@ -1,8 +1,101 @@
 title: '[SPEC] Fix audit skill card — DiMo chain per-step dispatch, pre-flight gate,
   task file contracts'
-status: open
-labels:
-- needs-approval
-body: ''
+status: closed
+labels: []
+body: '## Problem
+
+
+  The audit SKILL.md has the most broken dispatch pattern. The TDT says `sub-task
+  (DiMo chain)` for every row. The orchestrator reads that and dispatches the entire
+  chain to a single sub-agent. But the sub-agent has no `task()` tool — it can''t
+  dispatch the 4 roles (Investigator, Validator, Evaluator, Arbiter). The DiMo chain
+  is completely non-functional.
+
+
+  Additionally, the 25+ audit task files lack standardized dispatch contracts, output
+  contracts, and frugal contracts.
+
+
+  ## Scope
+
+
+  Fix the audit skill card and all audit task files. Highest priority — DiMo chain
+  is completely broken.
+
+
+  ## Affected Files
+
+
+  - `.opencode/skills/audit/SKILL.md`
+
+  - \~25 task files under `.opencode/skills/audit/tasks/`
+
+
+  ## Key Changes
+
+
+  1. Add Pre-Flight Gate to audit/SKILL.md
+
+  2. Remove global Invocation and DISPATCH_GATE sections
+
+  3. Replace TDT `sub-task (DiMo chain)` with `orchestrator: 4 sequential task() calls`
+  for all audit rows
+
+  4. Add `## Workflow: verification-audit` section with enumerated 4-role chain
+
+  5. Add `## Workflow: spec-audit` section with enumerated 4-role chain
+
+  6. Add `## Workflow: plan-fidelity` section with enumerated 4-role chain
+
+  7. Add remaining workflow sections for all 14 audit task types
+
+  8. Add Dispatch Contract, Output Contract, Frugal Contract to all task files
+
+  9. Add Clean-Room Validation and Expected-Determination Rejection to evaluator/arbiter
+  task files
+
+
+  ## Success Criteria
+
+
+  | ID | Criterion | Evidence Type |
+
+  |---|---|---|
+
+  | SC-1 | audit/SKILL.md has Pre-Flight Gate as first content section | `string`
+  |
+
+  | SC-2 | No global Invocation or DISPATCH_GATE in audit/SKILL.md | `string` |
+
+  | SC-3 | TDT uses `orchestrator: 4 sequential task() calls` for all audit rows |
+  `string` |
+
+  | SC-4 | Each audit task type has a `## Workflow:` section with enumerated 4-role
+  chain | `string` |
+
+  | SC-5 | Each workflow step has sub-bullets for dispatch type, dispatch string,
+  input, output | `string` |
+
+  | SC-6 | All task files have Dispatch Contract, Output Contract, Frugal Contract
+  sections | `string` |
+
+  | SC-7 | Evaluator and Arbiter task files have Clean-Room Validation and Expected-Determination
+  Rejection | `string` |
+
+  | SC-8 | Orchestrator dispatches individual roles, not the entire SKILL.md | `behavioral`
+  |
+
+
+  ## Dependencies
+
+
+  Blocked by T-1 and T-2 (template specs).
+
+
+  ## Prerequisite For
+
+
+  None. Independent of other fix specs.'
 created_at: '2026-12-03T20:38:55+00:00'
-updated_at: '2026-12-03T20:38:55+00:00'
+updated_at: '2026-12-03T20:38:57+00:00'
+remote_url: https://github.com/michael-conrad/opencode-config/issues/317
