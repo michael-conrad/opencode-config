@@ -1,9 +1,9 @@
 labels:
 - SPEC-FIX
-- needs-approval
 number: 141
 title: '[SPEC-FIX] Minimal Adversarial Auditor Dispatch — Reference-Based Context,
   SC Conflict Detection'
 github_url: https://github.com/michael-conrad/opencode-config/issues/141
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/141
+updated_at: '2026-12-03T20:47:59+00:00'
