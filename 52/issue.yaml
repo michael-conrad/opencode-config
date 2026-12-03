@@ -1,8 +1,8 @@
 labels:
-- needs-approval
 - spec
 number: 52
 title: '[SPEC] needs-approval label lifecycle — restore as default, not deprecated'
 github_url: https://github.com/michael-conrad/opencode-config/issues/52
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/52
+updated_at: '2026-12-03T20:47:48+00:00'
