@@ -1,0 +1,7 @@
+title: '[SPEC] env-loader.ts — remove git commands that run every bash turn'
+status: open
+labels:
+- needs-approval
+body: ''
+created_at: '2026-12-03T20:38:34+00:00'
+updated_at: '2026-12-03T20:38:34+00:00'
