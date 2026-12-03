@@ -1,0 +1,8 @@
+title: '[SPEC] Per-SC RED/GREEN Decomposition — Fix spec writer and plan writer to
+  pair each SC with its own RED/GREEN cycle'
+status: open
+labels:
+- needs-approval
+body: ''
+created_at: '2026-12-03T20:38:38+00:00'
+updated_at: '2026-12-03T20:38:38+00:00'
