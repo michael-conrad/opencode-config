@@ -3,7 +3,7 @@ title: '[SPEC-FIX] Remove duplicate top-level directories, clarify repo purpose 
   AGENTS.md'
 labels:
 - SPEC-FIX
-- needs-approval
 github_url: https://github.com/michael-conrad/opencode-config/issues/4
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/4
+updated_at: '2026-12-03T20:47:21+00:00'
