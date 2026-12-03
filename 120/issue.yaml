@@ -1,7 +1,7 @@
-labels:
-- needs-approval
+labels: []
 number: 120
 title: '[SPEC-FIX] local-issues autosetup for worktrees and main repo migration'
 github_url: https://github.com/michael-conrad/opencode-config/issues/120
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/120
+updated_at: '2026-12-03T20:47:36+00:00'
