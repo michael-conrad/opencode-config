@@ -1,0 +1,8 @@
+title: '[SPEC-FIX] Behavioral test infra: XDG runtime, sourcing guard, model pool,
+  and deepseek-v3.2 tool-path aversion'
+status: open
+labels:
+- needs-approval
+body: ''
+created_at: '2026-12-03T20:37:43+00:00'
+updated_at: '2026-12-03T20:37:43+00:00'
