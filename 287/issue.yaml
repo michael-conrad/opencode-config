@@ -1,7 +1,74 @@
 title: '[SPEC] Remove outdated GitBucket API deficiency documentation'
-status: open
-labels:
-- needs-approval
-body: ''
+status: closed
+labels: []
+body: '> **Full spec and artifacts: [`.issues/287/`](https://github.com/michael-conrad/opencode-config/tree/issues-data/287)**
+  — this issue is a condensed exec summary; the authoritative spec lives in the `issues-data`
+  branch.
+
+  >
+
+  > **Local artifacts:** `.issues/287/` — implementation plan, card catalogue, dependency
+  contracts, research, designs, audit findings
+
+
+  ## Problem
+
+
+  The `gb` CLI tool (v0.6.1) has replaced the old Python-based `gitbucket_api.py`
+  client. Several files documenting API deficiencies against the raw GitBucket REST
+  API are now obsolete — `gb` handles all operations with its own auth and capability
+  model. These files should be removed to eliminate dead documentation that could
+  mislead future agents.
+
+
+  ## Goals
+
+
+  - Remove all obsolete files that document deficiencies of the deprecated raw-API
+  approach
+
+  - Remove the `tests/` directory (empty after deletions)
+
+  - Remove the `API-DEFICIENCIES.md` row from SKILL.md Cross-References table
+
+  - Ensure no stale references remain in the codebase
+
+
+  ## Non-Goals
+
+
+  - No changes to the `gb` CLI tool or its capability manifest
+
+  - No changes to the SKILL.md Operating Protocol or task files
+
+  - No changes to any other skill or guideline
+
+
+  ## Scope
+
+
+  - Delete 4 obsolete files
+
+  - Remove empty `tests/` directory
+
+  - Remove one cross-reference row from SKILL.md
+
+
+  ## Approach
+
+
+  Delete the obsolete API deficiency documentation files and the now-empty tests directory,
+  then update the SKILL.md cross-reference table to remove the stale row.
+
+
+  ## Impact
+
+
+  - Low risk — files are self-contained within the gitbucket-api skill directory
+
+  - No functional impact — `gb` CLI is the sole API interface
+
+  - No references exist outside the gitbucket-api skill directory'
 created_at: '2026-12-03T20:38:02+00:00'
-updated_at: '2026-12-03T20:38:02+00:00'
+updated_at: '2026-12-03T20:38:03+00:00'
+remote_url: https://github.com/michael-conrad/opencode-config/issues/287
