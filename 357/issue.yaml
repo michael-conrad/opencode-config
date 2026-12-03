@@ -1,0 +1,8 @@
+title: '[SPEC-FIX] session-init output fixes: reorder session-started first, add stale
+  training data warning, remove git branch'
+status: open
+labels:
+- needs-approval
+body: ''
+created_at: '2026-12-03T20:40:00+00:00'
+updated_at: '2026-12-03T20:40:00+00:00'
