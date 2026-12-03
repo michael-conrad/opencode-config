@@ -1,9 +1,9 @@
 labels:
 - SPEC-FIX
-- needs-approval
 number: 147
 title: '[SPEC-FIX] Cross-Validate Output-Integrity Gate — Zero-Tolerance Verdict Agreement,
   No Fail Reclassification'
 github_url: https://github.com/michael-conrad/opencode-config/issues/147
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/147
+updated_at: '2026-12-03T20:47:13+00:00'
