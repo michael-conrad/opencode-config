@@ -1,8 +1,8 @@
 labels:
-- needs-approval
 - spec
 number: 222
 title: '[SPEC] Self-Detection Gate — current-violation remediation before new work'
 github_url: https://github.com/michael-conrad/opencode-config/issues/222
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/222
+updated_at: '2026-12-03T20:47:23+00:00'
