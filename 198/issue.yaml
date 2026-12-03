@@ -1,9 +1,8 @@
-labels:
-- needs-approval
-- '[SPEC-FIX]'
+labels: []
 number: 198
 title: '[SPEC-FIX] spec-creation/write: post-SC uplift check after initial creation
   with remediation and recheck'
 github_url: https://github.com/michael-conrad/opencode-config/issues/198
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/198
+updated_at: '2026-12-03T20:47:28+00:00'
