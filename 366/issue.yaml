@@ -1,8 +1,45 @@
 title: '[SPEC] Update submodule pointer and AGENTS.md doc for default model change
   (#2376)'
-status: open
-labels:
-- needs-approval
-body: ''
+status: closed
+labels: []
+body: '## Problem
+
+
+  The `.opencode` submodule PR #2377 (merging issue #2376) updated the default test
+  model to `ollama/qwen3.8:27b-256k`. The submodule work is complete and merged. However,
+  the parent repo (`opencode-config`) counterpart — updating the `.opencode` submodule
+  pointer and the `AGENTS.md` doc reference — was never tracked, spec''d, or PR''d.
+  A feature branch exists but no issue was ever filed.
+
+
+  ## Success Criteria
+
+
+  - **SC-1**: Update `.opencode` submodule pointer to `babf358e` (merged PR #2377)
+
+  - **SC-2**: Update `AGENTS.md` default model reference from `ollama/qwen3.6:35b-256k`
+  to `ollama/qwen3.8:27b-256k`
+
+  - **SC-3**: Verify the submodule pointer update builds cleanly (submodule is on
+  a merged commit reachable from `origin/main`)
+
+
+  ## Affected Files
+
+
+  - `.opencode` (submodule pointer)
+
+  - `AGENTS.md` (doc reference)
+
+
+  ## Implementation Notes
+
+
+  The implementation commit `f1295eef` already exists on branch `feature/2376-update-default-test-model`.
+  This spec formalizes the tracking that was missed.
+
+
+  > **Spec Reference**: [`issues-data/.issues/366/`](https://github.com/michael-conrad/opencode-config/tree/issues-data/.issues/366/)'
 created_at: '2026-12-03T20:40:10+00:00'
-updated_at: '2026-12-03T20:40:10+00:00'
+updated_at: '2026-12-03T20:40:11+00:00'
+remote_url: https://github.com/michael-conrad/opencode-config/issues/366
