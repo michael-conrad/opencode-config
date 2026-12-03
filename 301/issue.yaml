@@ -1,0 +1,8 @@
+title: '[SPEC] Rewrite session-enforcement plugin from scratch — eliminate all terminal
+  output leakage'
+status: open
+labels:
+- needs-approval
+body: ''
+created_at: '2026-12-03T20:38:31+00:00'
+updated_at: '2026-12-03T20:38:31+00:00'
