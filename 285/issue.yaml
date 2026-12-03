@@ -1,8 +1,186 @@
 title: '[SPEC-FIX] implementation-pipeline Step-Level Dispatch Mandate — eliminate
   phase-level batching modes'
-status: open
-labels:
-- needs-approval
-body: ''
+status: closed
+labels: []
+body: "## Problem Statement\n\nThe current `implementation-pipeline` skill dispatches\
+  \ pipeline stages at **phase level** (e.g., `pre-work → implementation → verification\
+  \ → review-prep`), allowing orchestrators to batch multiple steps into a single\
+  \ sub-agent dispatch. This creates three critical defects:\n\n1. **Verification\
+  \ gaps**: Phase-level batching means verification (VbC) runs on a *batch* of implementation\
+  \ steps, not individual steps. A single FAIL in the batch masks which specific step\
+  \ failed, forcing full re-run instead of targeted remediation.\n\n2. **Checkpoint\
+  \ contamination**: The checkpoint tagging system (`<parent>/checkpoint/<issue>/phase-<N>-<submodule>`)\
+  \ is designed for step-level granularity. Phase-level dispatch produces checkpoints\
+  \ that capture *multiple* steps, making rollback imprecise (must rollback entire\
+  \ phase even if only step 2 of 4 failed).\n\n3. **Dispatch auditability loss**:\
+  \ The `SKILL.md` Trigger Dispatch Table documents step-level dispatch targets, but\
+  \ phase-level batching makes the actual dispatch opaque. Sub-agents receive multi-step\
+  \ prompts, violating the clean-room isolation requirement (each sub-agent must receive\
+  \ exactly one step's context).\n\n4. **Remediation routing broken**: The `implementation-pipeline`\
+  \ Trigger Dispatch Table has explicit remediation routes (e.g., `remediation: pre-work`\
+  \ on verification FAIL). Phase-level batching breaks this because the dispatcher\
+  \ cannot route to the specific failed step — it only knows the phase failed.\n\n\
+  ## Root Cause Analysis\n\nThe `implementation-pipeline/SKILL.md` Trigger Dispatch\
+  \ Table currently defines **4 phase-level dispatches** mapped to 14+ steps:\n\n\
+  | Phase | Steps Batched | Dispatch Target |\n|-------|--------------|-----------------|\n\
+  | Pre-work | 1-3 | `pre-work` sub-agent |\n| Implementation | 4-10 | `implementation`\
+  \ sub-agent |\n| Verification | 11-12 | `verification` sub-agent |\n| Review-prep\
+  \ | 13-14 | `review-prep` sub-agent |\n\nThis design originated from an assumption\
+  \ that \"fewer dispatches = less overhead\" but violates the **Single Concern Principle**\
+  \ (§42) and **Clean-Room task() Mandate** (§30). Each dispatch must target exactly\
+  \ one step with exactly one sub-agent receiving exactly one step's context.\n\n\
+  The `DISPATCH_GATE` checkpoint (§35) requires reading the Trigger Dispatch Table\
+  \ and immediately tasking a sub-agent. Phase-level batching forces the orchestrator\
+  \ to read the dispatch table, then compose a multi-step prompt — this **IS** inline\
+  \ work, violating §34.\n\n## Solution Architecture\n\n### Part 1: Guideline Change\
+  \ — Mandate Step-Level Dispatch (Tier 1)\n\nAdd new critical rule to `000-critical-rules.md`\
+  \ (Tier 1 — Safety-Critical):\n\n```\n[critical-rules-XXX] CRITICAL VIOLATION —\
+  \ Phase-Level Batching in Pipeline Dispatch\nDispatching multiple pipeline steps\
+  \ in a single sub-agent task() call is a CRITICAL VIOLATION.\nThe implementation-pipeline\
+  \ Trigger Dispatch Table defines step-level dispatch targets.\nEvery row in the\
+  \ Trigger Dispatch Table MUST be dispatched as a separate task() call.\nNo batching,\
+  \ no multi-step prompts, no \"phase\" aggregation.\n\nEnforcement: Pre-dispatch\
+  \ gate in implementation-pipeline task reads Trigger Dispatch Table\nrow count,\
+  \ asserts exactly one task() per row before proceeding.\n```\n\n**Authority**: This\
+  \ is a Tier 1 rule — never waivable, no developer authorization override.\n\n###\
+  \ Part 2: Skill Changes — implementation-pipeline\n\n#### 2.1 Trigger Dispatch Table\
+  \ Restructure\n\nChange from 4 phase rows → 14 step rows (one per pipeline step):\n\
+  \n```yaml\n# BEFORE (4 rows)\ntasks:\n  - step: pre-work\n    dispatch: sub-task\n\
+  \    subagent_type: implementation-pipeline-pre-work\n  - step: implementation\n\
+  \    dispatch: sub-task\n    subagent_type: implementation-pipeline-implementation\n\
+  \  - step: verification\n    dispatch: sub-task\n    subagent_type: implementation-pipeline-verification\n\
+  \  - step: review-prep\n    dispatch: sub-task\n    subagent_type: implementation-pipeline-review-prep\n\
+  \n# AFTER (14 rows - one per step)\ntasks:\n  - step: verify-authorization\n   \
+  \ dispatch: sub-task\n    subagent_type: implementation-pipeline-verify-authorization\n\
+  \    halt_at: analysis_complete\n  - step: pre-work\n    dispatch: sub-task\n  \
+  \  subagent_type: implementation-pipeline-pre-work\n    checkpoint_tag: phase-1-pre-work\n\
+  \  - step: checkpoint-tag-submodules\n    dispatch: sub-task\n    subagent_type:\
+  \ implementation-pipeline-checkpoint-tag\n    checkpoint_tag: phase-1-checkpoint\n\
+  \  - step: sync-submodules\n    dispatch: sub-task\n    subagent_type: implementation-pipeline-sync-submodules\n\
+  \  - step: coherence-gate\n    dispatch: sub-task\n    subagent_type: implementation-pipeline-coherence-gate\n\
+  \  - step: plan-step-1\n    dispatch: sub-task\n    subagent_type: implementation-pipeline-plan-step-1\n\
+  \    checkpoint_tag: phase-2-step-1\n  - step: plan-step-2\n    dispatch: sub-task\n\
+  \    subagent_type: implementation-pipeline-plan-step-2\n    checkpoint_tag: phase-2-step-2\n\
+  \  - step: plan-step-3\n    dispatch: sub-task\n    subagent_type: implementation-pipeline-plan-step-3\n\
+  \    checkpoint_tag: phase-2-step-3\n  - step: plan-step-4\n    dispatch: sub-task\n\
+  \    subagent_type: implementation-pipeline-plan-step-4\n    checkpoint_tag: phase-2-step-4\n\
+  \  - step: plan-step-5\n    dispatch: sub-task\n    subagent_type: implementation-pipeline-plan-step-5\n\
+  \    checkpoint_tag: phase-2-step-5\n  - step: plan-step-6\n    dispatch: sub-task\n\
+  \    subagent_type: implementation-pipeline-plan-step-6\n    checkpoint_tag: phase-2-step-6\n\
+  \  - step: verification-before-completion\n    dispatch: sub-task\n    subagent_type:\
+  \ implementation-pipeline-verification\n    checkpoint_tag: phase-3-verification\n\
+  \  - step: finishing-checklist\n    dispatch: sub-task\n    subagent_type: implementation-pipeline-finishing-checklist\n\
+  \    checkpoint_tag: phase-4-finishing\n  - step: review-prep\n    dispatch: sub-task\n\
+  \    subagent_type: implementation-pipeline-review-prep\n    checkpoint_tag: phase-4-review-prep\n\
+  ```\n\n**Key changes**:\n- Every step gets its own `subagent_type` (enables model\
+  \ routing via multimodal-dispatch)\n- Every step gets explicit `checkpoint_tag`\
+  \ for precise rollback targets\n- `halt_at` field on authorization step enforces\
+  \ scope boundary\n- `auditor_type` field added to each row (per Part 3 below)\n\n\
+  #### 2.2 Pipeline Loop Rewrite\n\nThe main pipeline task file (`.opencode/skills/implementation-pipeline/tasks/pipeline.md`)\
+  \ must change from:\n\n```bash\n# Phase loop (CURRENT - WRONG)\nfor phase in pre-work\
+  \ implementation verification review-prep; do\n  task \"run phase $phase\"\ndone\n\
+  ```\n\nTo:\n\n```bash\n# Step loop (REQUIRED)\nfor step in $(yq '.tasks[].step'\
+  \ SKILL.md); do\n  # Read single row from Trigger Dispatch Table\n  row=$(yq \"\
+  .tasks[] | select(.step == \\\"$step\\\")\" SKILL.md)\n  \n  # Pre-dispatch gate:\
+  \ verify DISPATCH_GATE compliance\n  # - Exactly one task() per row\n  # - Canonical\
+  \ dispatch string from Invocation section\n  # - No preloaded context\n  \n  # Dispatch\
+  \ sub-agent with canonical string\n  task \"$(echo \"$row\" | yq '.canonical_dispatch')\"\
+  \n  \n  # Post-flight check\n  # - Verify result contract status\n  # - On FAIL:\
+  \ trigger remediation per Trigger Dispatch Table\n  # - On PASS: advance to next\
+  \ step\ndone\n```\n\n### Part 3: Pre-Dispatch Gate Task (New)\n\nCreate `.opencode/skills/implementation-pipeline/tasks/pre-dispatch-gate.md`:\n\
+  \n**Purpose**: Enforce step-level dispatch before every `task()` call. Fails if:\n\
+  - Trigger Dispatch Table row count ≠ dispatched task() count\n- Any dispatched task()\
+  \ prompt ≠ canonical dispatch string from Invocation section\n- Sub-agent receives\
+  \ preloaded context (file paths, step sequences, expected outcomes)\n\n**Procedure**:\n\
+  1. Read `SKILL.md` Trigger Dispatch Table → extract step list and canonical dispatch\
+  \ strings\n2. Read pipeline state file → extract `dispatched_steps` array\n3. For\
+  \ each step in Trigger Dispatch Table:\n   - Verify step not in `dispatched_steps`\n\
+  \   - Load canonical dispatch string from Invocation section\n   - Assert next `task()`\
+  \ call will use exactly this string\n   - Assert no preloaded context will be sent\n\
+  4. If any check fails → return `BLOCKED` with `PRE-DISPATCH-GATE-FAILURE`\n\n**Integration**:\
+  \ Called as first step in pipeline loop, before any `task()` dispatch.\n\n### Part\
+  \ 4: Behavioral Enforcement Tests (10 SCs)\n\n| ID | Criterion | Evidence Type |\
+  \ Verification Method |\n|----|-----------|---------------|---------------------|\n\
+  | SC-1 | Trigger Dispatch Table has exactly 14 rows (one per pipeline step) | `string`\
+  \ | `yq '.tasks | length' SKILL.md` → 14 |\n| SC-2 | Every Trigger Dispatch Table\
+  \ row has unique `subagent_type` | `string` | `yq '.tasks[].subagent_type' SKILL.md`\
+  \ → 14 unique values |\n| SC-3 | Every Trigger Dispatch Table row has explicit `checkpoint_tag`\
+  \ | `string` | `yq '.tasks[].checkpoint_tag' SKILL.md` → all non-null |\n| SC-4\
+  \ | Pipeline loop dispatches exactly one `task()` per Trigger Dispatch Table row\
+  \ | `behavioral` | `opencode-cli run` → stderr assertion: `task()` call count =\
+  \ 14 |\n| SC-5 | Each `task()` prompt matches canonical dispatch string from Invocation\
+  \ section | `behavioral` | `opencode-cli run` → semantic assertion: no preloaded\
+  \ context in any dispatch |\n| SC-6 | Phase-level batching modes completely removed\
+  \ (no \"phase\" dispatch rows) | `string` | `yq '.tasks[].step' SKILL.md` → no value\
+  \ contains \"phase\" as aggregation |\n| SC-7 | Checkpoint tag format: `<parent>/checkpoint/<issue>/phase-<N>-<submodule>`\
+  \ for each step | `string` | `yq '.tasks[].checkpoint_tag' SKILL.md` → all match\
+  \ regex |\n| SC-8 | Remediation routes in Trigger Dispatch Table target specific\
+  \ step, not phase | `string` | `yq '.tasks[].remediation' SKILL.md` → all values\
+  \ are step IDs, not phase names |\n| SC-9 | Pre-dispatch gate task runs before every\
+  \ `task()` and blocks on violations | `behavioral` | `opencode-cli run` with injected\
+  \ violation → gate returns BLOCKED, no dispatch |\n| SC-10 | Rollback on verification\
+  \ FAIL targets exact failed step's checkpoint | `behavioral` | `opencode-cli run`:\
+  \ inject FAIL at step 7 → rollback to phase-2-step-6 checkpoint |\n\n## Alternatives\
+  \ Considered\n\n| Alternative | Rejected Because |\n|-------------|------------------|\n\
+  | Keep phase-level dispatch, add internal step tracking | Violates Clean-Room Mandate\
+  \ (§30) — sub-agent would do multi-step work |\n| Add phase-level checkpoint + step-level\
+  \ sub-checkpoints | Doubles checkpoint complexity; phase checkpoint becomes meaningless\
+  \ aggregation |\n| Use `DONE_WITH_CONCERNS` to signal partial phase failure | Soft-pass\
+  \ prohibited by §critical-rules-hard-fail; FAIL is hard gate |\n| Allow optional\
+  \ phase batching for \"simple\" phases | Tier 1 rule — no exceptions, no optionality.\
+  \ Single Concern Principle (§42) |\n\n## Success Criteria\n\n1. `implementation-pipeline/SKILL.md`\
+  \ Trigger Dispatch Table has 14 rows (one per step)\n2. Each row has unique `subagent_type`,\
+  \ explicit `checkpoint_tag`, step-level `remediation`\n3. Pipeline loop dispatches\
+  \ exactly 14 `task()` calls (verified via stderr assertion)\n4. Pre-dispatch gate\
+  \ task blocks any batching attempt\n5. Checkpoint rollback targets exact failed\
+  \ step (verified via behavioral test SC-10)\n6. All 10 SCs pass behavioral enforcement\
+  \ tests\n7. No phase-level batching code remains in pipeline task files\n8. Canonical\
+  \ dispatch strings from Invocation section used verbatim for all 14 dispatches\n\
+  9. Pre-dispatch gate integrated into pipeline loop as first operation\n10. Trigger\
+  \ Dispatch Table `auditor_type` field populated for all 14 rows\n\n## Change Control\n\
+  \n| File | Change Type | Risk |\n|------|-------------|------|\n| `.opencode/guidelines/000-critical-rules.md`\
+  \ | Add Tier 1 rule (critical-rules-XXX) | Low — additive only |\n| `.opencode/skills/implementation-pipeline/SKILL.md`\
+  \ | Restructure Trigger Dispatch Table (4→14 rows) | Medium — changes dispatch targets\
+  \ |\n| `.opencode/skills/implementation-pipeline/tasks/pipeline.md` | Rewrite loop\
+  \ from phase to step iteration | Medium — core logic change |\n| `.opencode/skills/implementation-pipeline/tasks/pre-dispatch-gate.md`\
+  \ | New task file | Low — additive |\n| `.opencode/skills/implementation-pipeline/tasks/*.md`\
+  \ (14 files) | Create step-specific sub-agent task files | Medium — new artifacts\
+  \ |\n| `.opencode/tests/behaviors/implementation-pipeline-step-dispatch.sh` | New\
+  \ behavioral test | Low — additive |\n\n**Rollback**: Revert SKILL.md to 4-row Trigger\
+  \ Dispatch Table, delete pre-dispatch-gate task, revert pipeline.md to phase loop.\n\
+  \n## Risk Analysis\n\n| Risk | Likelihood | Impact | Mitigation |\n|------|------------|--------|------------|\n\
+  | Sub-agent type proliferation (14 new types) | Medium | Low | multimodal-dispatch\
+  \ handles routing; types are logical, not model-specific |\n| Pipeline latency increase\
+  \ (14 dispatches vs 4) | High | Low | Dispatch overhead ~200ms each; 14 × 200ms\
+  \ = 2.8s total — acceptable |\n| Existing checkpoints invalidated | Medium | Medium\
+  \ | Migration: re-run pre-work on active branches to create step-level checkpoints\
+  \ |\n| Trigger Dispatch Table drift from actual steps | Low | High | Pre-dispatch\
+  \ gate enforces 1:1 mapping; test SC-4 verifies |\n| Remediation routing broken\
+  \ during transition | Medium | High | Part 2.1 explicitly defines step-level remediation;\
+  \ SC-8 verifies |\n\n## Phases\n\n### Phase 1: Guideline + SKILL.md Restructure\n\
+  - Add Tier 1 rule to `000-critical-rules.md`\n- Rewrite `implementation-pipeline/SKILL.md`\
+  \ Trigger Dispatch Table (4→14 rows)\n- Add `checkpoint_tag`, `auditor_type`, `halt_at`\
+  \ fields to all rows\n- Define canonical dispatch strings in Invocation section\
+  \ for all 14 steps\n\n### Phase 2: Pipeline Loop + Pre-Dispatch Gate\n- Rewrite\
+  \ `pipeline.md` task to iterate steps, not phases\n- Create `pre-dispatch-gate.md`\
+  \ task\n- Integrate pre-dispatch gate as first operation in step loop\n- Add step-specific\
+  \ sub-agent task files (14 files)\n\n### Phase 3: Behavioral Tests\n- Create `.opencode/tests/behaviors/implementation-pipeline-step-dispatch.sh`\n\
+  - Implement all 10 SC assertions using `assert_semantic`, `assert_stderr_pattern_*`\n\
+  - Run RED → implement → GREEN cycle for each SC\n\n### Phase 4: Migration + Verification\n\
+  - Run full pipeline on test issue to verify step-level dispatch works\n- Verify\
+  \ checkpoint rollback targets exact step (SC-10)\n- Verify remediation routing works\
+  \ for step-level FAIL\n- Update any documentation referencing phase-level dispatch\n\
+  \n## Design Decisions\n\n| Decision | Rationale |\n|----------|-----------|\n| 14\
+  \ step-level dispatches (not 14 sub-agents) | `subagent_type` enables multimodal-dispatch\
+  \ model routing; logical separation, not necessarily different models |\n| Checkpoint\
+  \ tag per step (not per phase) | Enables precise rollback — `git reset --hard <parent>/checkpoint/<issue>/phase-2-step-6-<submodule>`\
+  \ |\n| Canonical dispatch string from Invocation section | DISPATCH_GATE protocol\
+  \ (§864) — orchestrator must never compose prompts |\n| Pre-dispatch gate as separate\
+  \ task | Clean-room isolation — gate logic not polluted by pipeline state |\n| `auditor_type`\
+  \ in Trigger Dispatch Table | Enables Z3 contract validation (from #197) to verify\
+  \ correct verifier dispatched |\n| No phase abstraction retained | Phase is now\
+  \ a documentation concept only; dispatch is step-only |\n\n\U0001F916 Co-authored\
+  \ with AI: OpenCode (nemotron-3-ultra-free)"
 created_at: '2026-12-03T20:37:58+00:00'
-updated_at: '2026-12-03T20:37:58+00:00'
+updated_at: '2026-12-03T20:38:00+00:00'
+remote_url: https://github.com/michael-conrad/opencode-config/issues/285
