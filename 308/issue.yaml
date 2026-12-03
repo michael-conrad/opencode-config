@@ -1,0 +1,8 @@
+title: '[SPEC-FIX] Agent MUST NOT merge PRs — human-only merge enforcement gap in
+  git-workflow-pr and approval-gate'
+status: open
+labels:
+- needs-approval
+body: ''
+created_at: '2026-12-03T20:38:46+00:00'
+updated_at: '2026-12-03T20:38:46+00:00'
