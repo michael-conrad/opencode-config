@@ -1,0 +1,8 @@
+title: '[SPEC] Enforcement-Gated Contract Schema — standardized hand-off contracts
+  with Z3-enforced gate_result, verifier identity, and evidence-type checking'
+status: open
+labels:
+- needs-approval
+body: ''
+created_at: '2026-12-03T20:37:46+00:00'
+updated_at: '2026-12-03T20:37:46+00:00'
