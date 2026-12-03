@@ -1,5 +1,4 @@
 labels:
-- needs-approval
 - spec
 number: 130
 title: '[SPEC] Remove commit-per-issue enforcement from pre-push hook — defer to PR-time
@@ -7,3 +6,4 @@ title: '[SPEC] Remove commit-per-issue enforcement from pre-push hook — defer 
 github_url: https://github.com/michael-conrad/opencode-config/issues/130
 status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/130
+updated_at: '2026-12-03T20:47:31+00:00'
