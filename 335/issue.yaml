@@ -1,7 +1,47 @@
 title: '[SPEC] Add .env to .gitignore'
-status: open
-labels:
-- needs-approval
-body: ''
+status: closed
+labels: []
+body: '## Problem
+
+
+  `.gitignore` is missing standard entries for a mixed Python/LaTeX/Node.js project,
+  and `.env` files are not gitignored, risking accidental commit of credentials.
+
+
+  ## Success Criteria
+
+
+  | ID | Criterion | Evidence Type | Verification Method |
+
+  |----|-----------|---------------|---------------------|
+
+  | SC-1 | `.gitignore` contains `.env` and `.env.*` entries | `string` | grep for
+  `.env` in `.gitignore` |
+
+  | SC-2 | `.env` file no longer appears in `git status --short` | `behavioral` |
+  `git status --short` shows no `.env` |
+
+  | SC-3 | Standard Python ignores present (venv, .mypy_cache) | `string` | grep for
+  `venv/` and `.mypy_cache` in `.gitignore` |
+
+  | SC-4 | Standard Node.js ignores present (node_modules) | `string` | grep for `node_modules/`
+  in `.gitignore` |
+
+  | SC-5 | Standard editor/OS ignores present (.vscode, *.swp, *.orig) | `string`
+  | grep for `.vscode/` and `*.orig` in `.gitignore` |
+
+
+  ## Approach
+
+
+  Replace the existing `.gitignore` with a comprehensive version covering Python,
+  LaTeX, Node.js, editor/IDE, OS files, merge conflict backups, and environment secrets.
+
+
+  ## Affected Files
+
+
+  - `.gitignore`'
 created_at: '2026-12-03T20:39:05+00:00'
-updated_at: '2026-12-03T20:39:05+00:00'
+updated_at: '2026-12-03T20:39:06+00:00'
+remote_url: https://github.com/michael-conrad/opencode-config/issues/335
