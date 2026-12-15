@@ -1,0 +1,55 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // The deck's allocation card is an always-loaded instruction for this repo's
+  // sessions. The floor already names it as the surface to load before an
+  // allocation decision (a load directive, not an always-injected one), and the
+  // behavioral evidence (2026-12-15) shows why that is not enough on its own:
+  // a card load is not reliable when the task's own subject matter is the deck's
+  // governing surfaces — the sc1 run then reads the card as inventory material
+  // ("dispatch-allocation — obviously applicable (owns the allocation principle)")
+  // instead of law, and the gathering runs inline. Loading it as an instruction
+  // puts the rules in context whatever the task is about; the deck still owns
+  // the text (this file points at the deck's card; it does not restate it).
+  "instructions": [".opencode/skills/dispatch-allocation/SKILL.md"],
+  // Compaction: the served window is 131072 (the Modelfile's PARAMETER num_ctx).
+  // opencode's auto-compaction trigger is computed from the limit the client
+  // knows (context − max(15% of context, 16k free)) = 111412 here — below the
+  // first length finish observed without it (129505). Pruning of old tool
+  // outputs is enabled because a dispatched unit's context is dominated by the
+  // material it read (measured: 123157 tokens — 94% of the window — with no
+  // compaction in that session), and pruning keeps the unit's own working set
+  // inside the window without dropping the reasoning it recorded.
+  "compaction": {
+    "auto": true,
+    "prune": true
+  },
+  // The local Ollama service's served model, with the limits the SERVICE
+  // actually allocates. Declaring them here is what arms auto-compaction:
+  // opencode computes its compaction trigger from the limit the client knows
+  // (context − max(15% of context, 16k free)), so a model with no declared
+  // limit puts the trigger above the real window — compaction never fires and
+  // a long session dies at the ceiling with finish=length instead of
+  // compacting. Measured 2026-12-15 on the sc2 behavioral run: three
+  // consecutive length finishes whose output tokens equalled exactly
+  // 131072 − input, with session_v2.time_compacting null.
+  // The values mirror the served Modelfile's PARAMETER num_ctx / num_predict
+  // (the GGUF's TRAINED context length, 262144, is not what the service
+  // allocates). Local-machine fact: the harness's default model for this repo.
+  "provider": {
+    "ollama": {
+      "name": "ollama",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "qwen3.8:27b-128k-gguf4": {
+          "limit": {
+            "context": 131072,
+            "output": 65536
+          }
+        }
+      }
+    }
+  }
+}
