@@ -58,7 +58,7 @@ This plan delivers the root-repository change specified by `opencode-config#383`
 ### Item 5 — the landing target, and where deck content does not land (R-5, R-6)
 
 - **Deliverable:** the section states that `.opencode` development work's pull request is opened against `michael-conrad/.opencode` — not against this repository. One sentence carries both requirements: the named target states where the work lands, and the negated clause states that deck content does not land here.
-- **RED:** read the branch's `AGENTS.md`: the SC-5 and SC-6 instrument reads fail against the pre-change file — the file names no deck pull-request target, and the pre-change deck-work sentence sends deck changes to the deck's own PR process without naming the repository.
+- **RED:** read the branch's `AGENTS.md`: the SC-5 instrument read fails against the pre-change file — the file names no deck pull-request target, and the pre-change deck-work sentence sends deck changes to the deck's own PR process without naming the repository. SC-6's absence already holds pre-change (no pre-existing line states that deck content lands as a pull request against this repository); it is observed after the change by this item's absence-observing instrument.
 - **GREEN:** add the landing-target sentence to the section.
 - **Tier marks:** no authored test — instrument class: fact check.
 - **Instrument:** read the section at the branch tip and confirm the target repository is named and that no sentence states that deck content lands as a pull request against this repository.
