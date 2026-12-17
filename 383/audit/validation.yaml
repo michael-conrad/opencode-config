@@ -203,3 +203,78 @@ spec:
       findings: []
       terminal: true
       notes: "Zero findings across all twelve criteria, the analysis families, the negative-space check, the omission question, repo-boundary containment, and layout conformance."
+
+plan:
+  artifact: ".issues/383/plan.md"
+  criteria_source: ".opencode/skills/plan/references/plan-validation-standards.md"
+  dispatch: "one fresh-context sub-agent per round, full-artifact read"
+  rounds:
+    - round: 1
+      verdict: FAIL
+      findings:
+        - affected: "Item 8 (preservation guard)"
+          defect_class: "internal inconsistency; approach divergence"
+          classification: finding
+          ground: "The item excepted only the footer, not the preamble amendment SC-10 permits, and was scheduled to re-run after that amendment landed."
+          remediation: "Restated the deliverable and instrument to carry both of SC-10's exceptions."
+        - affected: "Item 7 (deck rules by pointer only)"
+          defect_class: "untestable item; broken grain"
+          classification: finding
+          ground: "The RED's ground was factually wrong, its GREEN produced no change, and its commit would have been empty."
+          remediation: "Folded SC-8's check into the scope item, which carries the deck references it reads, and removed the empty item."
+        - affected: "Deferrals, deck floor carve-out route"
+          defect_class: "factual error"
+          classification: finding
+          ground: "The route named deck issues whose subjects are unrelated to a floor carve-out."
+          remediation: "Routed the deferral to the not-yet-filed sibling spec in the deck's store, as the governing spec records."
+        - affected: "Deferrals, preamble wording"
+          defect_class: "internal inconsistency; incomplete derivation"
+          classification: finding
+          ground: "The deferral claimed the plan fixed the wording while no item stated it."
+          remediation: "Stated the exact replacement sentence in the preamble item and dropped the deferral."
+        - affected: "Item 11 (footer re-stamp)"
+          defect_class: "unreal instrument"
+          classification: finding
+          ground: "The plan hardcoded a session-runtime constant as the expected stamp value."
+          remediation: "Sourced the stamp from the session's runtime identity data and made the instrument check the attribution reference's form against it."
+    - round: 2
+      verdict: FAIL
+      findings:
+        - affected: "Item 3 (scope item)"
+          defect_class: "incomplete derivation; absence-observing instruments"
+          classification: finding
+          ground: "The instrument did not observe two of SC-3's absence requirements - the deck-terminology classification and the scope characterization."
+          remediation: "Extended the instrument with explicit checks for both absences."
+        - affected: "Item 7 versus Item 9"
+          defect_class: "internal inconsistency"
+          classification: finding
+          ground: "The preservation check's added-line confinement could misfire on a legitimate preamble re-wrap."
+          remediation: "Fixed the preamble paragraph's resulting three-line shape in the preamble item and allowed added lines within that paragraph."
+        - affected: "Item 8 (confinement guard)"
+          defect_class: "internal inconsistency; broken ordering"
+          classification: finding
+          ground: "The RED precondition assumed a guard commit that the plan never produces."
+          remediation: "Restated the precondition as the accumulated diff after the preservation check."
+        - affected: "Item 6 (issue-store routing)"
+          defect_class: "factual error"
+          classification: finding
+          ground: "The RED claimed the pre-change file names no store, while it does name both store paths."
+          remediation: "Restated the RED to the routing statement and tracker repositories, which are what the file lacks."
+        - affected: "Item 10 (footer re-stamp)"
+          defect_class: "internal inconsistency; incomplete derivation"
+          classification: finding
+          ground: "The attribution rule's form was unverifiable from the plan's own citations."
+          remediation: "Cited the attribution reference's consuming-repository footer form explicitly and distinguished it from the floor's chat byline form."
+    - round: 3
+      verdict: FAIL
+      findings:
+        - affected: "Item 5 (landing target)"
+          defect_class: "untestable item; absence-observing instruments"
+          classification: finding
+          ground: "The RED claimed SC-6's absence read fails pre-change, but the pre-change file already satisfies it."
+          remediation: "Restated the RED so SC-5's read is the failing assertion and SC-6 is stated as an absence criterion observed after the change."
+    - round: 4
+      verdict: PASS
+      findings: []
+      terminal: true
+      notes: "Zero findings across all sixteen defect classes, the analysis families, and structure conformance; coverage map complete in both directions."
