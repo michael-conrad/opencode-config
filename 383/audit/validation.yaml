@@ -1,0 +1,205 @@
+spec:
+  artifact: ".issues/383/spec.md"
+  criteria_source: ".opencode/skills/spec/references/validation-standards.md"
+  dispatch: "one fresh-context sub-agent per round, full-artifact read"
+  rounds:
+    - round: 1
+      verdict: FAIL
+      findings:
+        - affected: "R-3 / R-8 / SC-8"
+          defect_class: "internal contradiction; gap analysis"
+          classification: finding
+          ground: "R-3 granted a write permission while SC-8 required no contradiction with the floor's read-only rule, and the deck-side exception was deferred to a pending sibling spec."
+          remediation: "Re-framed the carve-out as a per-root applicability statement plus a scoping decision recorded as an alternative; the deck-side work was named as a non-blocking sibling."
+        - affected: "R-4 / R-8 / SC-8"
+          defect_class: "internal contradiction; incapable instrument"
+          classification: finding
+          ground: "R-4 mandated a restatement of the deck's landing rule, which SC-8 forbade."
+          remediation: "Narrowed R-4 to the landing target as a per-root fact; R-8 and SC-8 now distinguish rule restatement from target naming."
+        - affected: "Problem Statement / Root Cause"
+          defect_class: "fabricated claims; internal contradiction"
+          classification: finding
+          ground: "The intent overstated the file as carrying no per-root facts, contradicting the spec's own preservation requirement."
+          remediation: "Restated the Problem Statement to locate the defect in the missing relationship facts only."
+        - affected: "R-6 / SC-6"
+          defect_class: "trivially-true restatement"
+          classification: finding
+          ground: "The pointer-ride requirement restated content the target file already carried."
+          remediation: "Dropped the pointer-ride requirement; the existing pointer-discipline section is left untouched and recorded as an exclusion."
+        - affected: "R-10 / SC-10"
+          defect_class: "negative space - preservation"
+          classification: finding
+          ground: "The file's title and preamble lines lay outside every enumerated section, so their preservation was unguarded."
+          remediation: "Extended the byte-identity set to the whole file outside the added content."
+        - affected: "R-2 / SC-3"
+          defect_class: "ambiguous criterion"
+          classification: finding
+          ground: "The write-access condition did not enumerate which origin URL forms qualify."
+          remediation: "Defined the qualifying and non-qualifying URL forms and named the determining command."
+    - round: 2
+      verdict: FAIL
+      findings:
+        - affected: "R-2 / SC-2"
+          defect_class: "ambiguous criterion; internal contradiction"
+          classification: finding
+          ground: "The path test excluded the optional .git suffix, so the repository's own live origin failed the predicate."
+          remediation: "Restated the path test as the repository path with an optional .git suffix."
+        - affected: "R-10 / SC-10"
+          defect_class: "gap analysis; negative space - preservation"
+          classification: finding
+          ground: "No criterion constrained the change to the root AGENTS.md, so a deck-content edit would pass every criterion."
+          remediation: "Added R-11 and SC-11 over the branch's full diff by name-only."
+        - affected: "Documentation Sources, edit-target row"
+          defect_class: "cross-reference sufficiency"
+          classification: finding
+          ground: "The row misstated the file's line count, which carried the footer carve-out."
+          remediation: "Corrected the row to 50 content lines, footer at line 50, no trailing newline."
+    - round: 3
+      verdict: FAIL
+      findings:
+        - affected: "R-4 / SC-3"
+          defect_class: "ambiguous criterion; internal contradiction"
+          classification: finding
+          ground: "The term carve-out denoted two different subjects, leaving the failing-condition behavior undecided."
+          remediation: "Named each subject precisely and made the home-repository declaration independent of the URL condition."
+        - affected: "Documentation Sources, push-dry-run row"
+          defect_class: "fabricated claims"
+          classification: finding
+          ground: "A dry-run push was cited as evidence that the remote accepts writes, which it does not establish."
+          remediation: "Restated the row to reachability and authentication only, and moved the write evidence to the verified push facts."
+        - affected: "R-10 / SC-12"
+          defect_class: "internal contradiction"
+          classification: finding
+          ground: "The preserved preamble claimed the file carries no facts of its own while the change added per-root facts, one of them a permission."
+          remediation: "Added R-12 and SC-12, which reconcile the preamble's third sentence with the added section."
+    - round: 4
+      verdict: FAIL
+      findings:
+        - affected: "Problem Statement / SC-1"
+          defect_class: "fabricated claims; problem fit"
+          classification: finding
+          ground: "The intent asserted that the file states no relationship facts, which its own quoted text contradicts."
+          remediation: "Acknowledged the existing relationship facts and located the defect in the four missing facts."
+        - affected: "R-2 / SC-2"
+          defect_class: "ambiguous criterion; gap analysis"
+          classification: finding
+          ground: "The git transport was admitted by the qualifying forms yet cannot carry a credential."
+          remediation: "Enumerated the SSH-family forms exclusively and excluded the git, https, file, and local-path forms."
+        - affected: "Not Included versus R-10 / SC-10 / SC-12"
+          defect_class: "internal contradiction"
+          classification: finding
+          ground: "The exclusions section described a smaller change surface than the requirements authorized."
+          remediation: "Enumerated every authorized change surface in the exclusions section."
+        - affected: "Root Cause"
+          defect_class: "fabricated claims - negation form"
+          classification: finding
+          ground: "The exhaustiveness of the deck-rule claim rested on two grep phrases over markdown."
+          remediation: "Widened the sweep's vocabulary and recorded the searched space and hit classes."
+    - round: 5
+      verdict: FAIL
+      findings:
+        - affected: "Root Cause versus R-4"
+          defect_class: "internal contradiction"
+          classification: finding
+          ground: "The intent claimed the spec grants no permission while R-4 mandates a conditional permission."
+          remediation: "Qualified the intent sentence to the unconditional sense."
+        - affected: "R-2 / SC-2"
+          defect_class: "ambiguous criterion; state-undecidable criterion"
+          classification: finding
+          ground: "The host qualifier was environmental rather than a property of the URL, and the conclusion overstated write access."
+          remediation: "Defined the predicate entirely over the URL against the named forge host and stated the credential precondition."
+        - affected: "Documentation Sources, write-access row"
+          defect_class: "fabricated claims"
+          classification: finding
+          ground: "The cited merge names a different branch than the local one and is not evidence of a push from this checkout."
+          remediation: "Replaced the row with the verified push facts and the containment check."
+        - affected: "R-10 / Not Included bullet"
+          defect_class: "internal contradiction"
+          classification: finding
+          ground: "R-10's exception count contradicted its own body and the exclusions bullet's title."
+          remediation: "Restated the exception set as an explicit list and reworded the bullet."
+      structural_reevaluation:
+        outcome: Sound
+        grounds: "Count trigger reached and the non-convergence judgment fired - five rounds of remediation had produced genuinely new wording-level findings. Examination of repo boundaries, separation of concerns, atomic decomposition, fatness, and intent reachability found the structure sound: one repository, one file, one section with a consequent preamble reconciliation, twelve requirement-to-criterion pairs with no orphans, and no requirement outside the stated defect. The remaining findings were in-place precision defects, so the loop resumed on the unchanged artifact."
+    - round: 6
+      verdict: FAIL
+      findings:
+        - affected: "R-12 / SC-12"
+          defect_class: "fabricated claims; internal contradiction"
+          classification: finding
+          ground: "The preamble's three sentences were labelled by ordinal such that R-12's clauses inverted, and the file's genuine first sentence was unnamed."
+          remediation: "Relabelled the preamble sentences by content and named all three."
+        - affected: "R-12 versus SC-12"
+          defect_class: "either-or criterion; escape hatch"
+          classification: finding
+          ground: "R-12 permitted the unamended state that SC-12 fails."
+          remediation: "Made the third sentence's amendment mandatory, leaving its wording free."
+    - round: 7
+      verdict: FAIL
+      findings:
+        - affected: "SC-10 instrument"
+          defect_class: "internal contradiction; incapable instrument"
+          classification: finding
+          ground: "The instrument pointed at the wrong preamble sentence and left the line-versus-sentence granularity ambiguous."
+          remediation: "Named the third sentence and its pre-change lines, and excepted those lines from the byte-identity requirement."
+        - affected: "Documentation Sources, write-access row"
+          defect_class: "fabricated claims; cross-reference sufficiency"
+          classification: finding
+          ground: "The row claimed a merge consumed a local branch's push; the merge came from a differently named branch and the local tip is in no remote ref."
+          remediation: "Recorded the verified push facts - origin/2408-spec as an ancestor of the local branch, and the upstream-tracked feature branch."
+        - affected: "Documentation Sources, deck-prose sweep"
+          defect_class: "fabricated claims - negation form"
+          classification: finding
+          ground: "The sweep's vocabulary missed the deck README's consuming-checkout rule and the harness scope anchor, both tracked prose bearing on the premise."
+          remediation: "Widened the vocabulary, recorded both additional hits with their scopes, and stated how the section reconciles with them."
+        - affected: "R-3 / SC-3"
+          defect_class: "causal sufficiency; cross-reference sufficiency"
+          classification: finding
+          ground: "The home-repository declaration rested on an unevidenced self-designation that the deck's own prose characterizes differently."
+          remediation: "Restated R-3 as the operational fact, prohibited deck-terminology classification, and made the deck terminology clarification a condition on the wording."
+        - affected: "Documentation Sources, issue-search row"
+          defect_class: "research adequacy; fabricated claims"
+          classification: finding
+          ground: "The search's result set was incomplete, so the negation claim about covering records was unestablished."
+          remediation: "Enumerated every AGENTS.md-scoped store issue with the reason each does not cover the requirement class."
+    - round: 8
+      verdict: FAIL
+      findings:
+        - affected: "Problem Statement, Root Cause, SC-8, Documentation Sources"
+          defect_class: "cross-reference sufficiency; fabricated claims"
+          classification: finding
+          ground: "The deck README rule was cited at lines 121-125; the quoted sentence occupies lines 124-126."
+          remediation: "Corrected every occurrence to the verified range."
+        - affected: "Edge Cases, first entry"
+          defect_class: "cross-reference sufficiency"
+          classification: finding
+          ground: "The entry cited R-3 for the home-repository declaration, which R-1 carries."
+          remediation: "Corrected the references to R-1 and SC-1."
+        - affected: "SC-10 / SC-11 instruments"
+          defect_class: "state-undecidable criterion"
+          classification: finding
+          ground: "The diff base was undefined, so the verdicts were not decidable."
+          remediation: "Defined the base as the merge-base of the change branch with the trunk main tip at branch creation, recorded in the pull request's Provenance section."
+        - affected: "Approach Chosen, Not Included, Dependencies, Edge Cases"
+          defect_class: "fabricated claims; internal contradiction"
+          classification: finding
+          ground: "The artifact asserted the sibling deck spec as filed and tracked while recording that no number exists; no such deck issue exists."
+          remediation: "Restated the sibling spec as not yet filed everywhere and made the edge-case resolutions conditional."
+    - round: 9
+      verdict: FAIL
+      findings:
+        - affected: "R-3 / SC-3 / SC-8 / R-8"
+          defect_class: "cross-reference sufficiency; internal contradiction"
+          classification: finding
+          ground: "R-3 mandated a scope characterization of the deck's rules that the cited sources do not support, and that the spec's own alternatives entry contradicted."
+          remediation: "Dropped the qualifier, required the operational fact and the deck-as-owner pointer only, and barred characterizing the rules' scope beyond the deck's own wording."
+        - affected: "R-2 / R-4 / Edge Cases"
+          defect_class: "gap analysis"
+          classification: finding
+          ground: "The credential precondition was load-bearing but its failure path was neither exercised nor decidable."
+          remediation: "Made R-4 require both the URL predicate and the credential precondition, and added the credential-failure edge case with its resolution."
+    - round: 10
+      verdict: PASS
+      findings: []
+      terminal: true
+      notes: "Zero findings across all twelve criteria, the analysis families, the negative-space check, the omission question, repo-boundary containment, and layout conformance."
