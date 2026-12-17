@@ -26,7 +26,7 @@ This plan delivers the root-repository change specified by `opencode-config#383`
 - **GREEN:** insert the section heading and the home-declaration sentence directly after the "Agent Deck" section.
 - **Tier marks:** no authored test — instrument class: fact check (the repository's test suite covers the deck's tools, not this file's prose).
 - **Instrument:** read the root `AGENTS.md` at the branch tip and confirm the section exists and carries the home-declaration sentence, naming both the main-repository role and the working-copy status.
-- **Guard:** the pre-existing sections ("Agent Deck", "Trunk-Based Development", "Canonical Build and Test Commands", "Submodule Pointer Discipline", "`.issues/` Is a Worktree — NOT a Regular Directory", "Reference Files") and the preamble's first two sentences must be byte-identical after the insert — the guard is the diff instrument of Item 8.
+- **Guard:** the pre-existing sections ("Agent Deck", "Trunk-Based Development", "Canonical Build and Test Commands", "Submodule Pointer Discipline", "`.issues/` Is a Worktree — NOT a Regular Directory", "Reference Files") and the preamble's first two sentences must be byte-identical after the insert — the guard is the diff instrument of Item 7.
 
 ### Item 2 — the write-access condition (R-2)
 
@@ -35,16 +35,16 @@ This plan delivers the root-repository change specified by `opencode-config#383`
 - **GREEN:** add the condition sentence(s) to the section.
 - **Tier marks:** no authored test — instrument class: fact check.
 - **Instrument:** read the section at the branch tip and confirm all four content points; cross-check the stated forms against the repository's own origin (`git -C .opencode remote get-url origin`), which must satisfy the stated condition.
-- **Guard:** the section must not grant an unconditional permission — the guard is Item 4's conditional-limit check; and the deck's rules stay untouched — the guard is Item 9's path-confinement check.
+- **Guard:** the section must not grant an unconditional permission — the guard is Item 4's conditional-limit check; and the deck's rules stay untouched — the guard is Item 8's path-confinement check.
 
-### Item 3 — the development-work scope, and the absence of an off-tree direction (R-3, R-9)
+### Item 3 — the development-work scope, the deck's rules by pointer only, and the absence of an off-tree direction (R-3, R-8, R-9)
 
-- **Deliverable:** the section states the operational fact that `.opencode` development work is performed in this checkout and pushed to the deck repository, and states that the deck's read-only rules and the applicability of the deck's terminology to this repository are the deck's to state, naming the deck as their owner — without reproducing their text, characterizing their scope beyond the deck's own wording, or classifying this repository in the deck's terminology. The section names this checkout as the only authoring location for `.opencode` development work, and no sentence directs that work elsewhere.
-- **RED:** read the branch's `AGENTS.md`: the SC-3 instrument read fails against the pre-change file — the file states nowhere that `.opencode` development work is performed in this checkout, and the pre-change deck-work statement ("Deck changes go through the deck's own governance card and its repository's PR process") locates the work in the deck repository without naming an authoring site, so the SC-9 absence is not yet decidable against any section.
-- **GREEN:** add the scope sentences to the section, with the authoring location stated once and no other location named.
+- **Deliverable:** the section states the operational fact that `.opencode` development work is performed in this checkout and pushed to the deck repository; it names the deck as the owner of its read-only rules and of the applicability of its terminology to this repository, by pointer only — reproducing no deck rule's text, amending no deck rule, overriding no deck rule, characterizing no rule's scope beyond the deck's own wording, and classifying this repository in no deck terminology; and it names this checkout as the only authoring location for `.opencode` development work, with no sentence directing that work elsewhere.
+- **RED:** read the branch's `AGENTS.md`: the SC-3 instrument read fails against the pre-change file — the file states nowhere that `.opencode` development work is performed in this checkout; the pre-change deck-work statement ("Deck changes go through the deck's own governance card and its repository's PR process") locates the work in the deck repository without naming an authoring site, so neither the SC-3 scope statement nor the SC-9 absence is yet decidable against any section. The SC-8 read is likewise empty: no section exists whose deck references could be checked for reproduced rule text.
+- **GREEN:** add the scope sentences to the section, with the authoring location stated once, the deck named as owner by pointer, and no other location named.
 - **Tier marks:** no authored test — instrument class: fact check.
-- **Instrument:** read the section at the branch tip and confirm the operational fact, the deck-as-owner pointer, and the absence of reproduced deck-rule text and of any deck-terminology classification of this repository; then read the whole changed file and confirm the absence of any instruction to perform `.opencode` development work outside this repository's tree (SC-9).
-- **Guard:** the deck's files remain unmodified — the guard is Item 9's path-confinement check.
+- **Instrument:** read the section at the branch tip and confirm the operational fact and the deck-as-owner pointer; read the section against the deck's cited texts — `.opencode/floor.md`'s deck-consumption boundary (lines 257–263), the deck README's "Consuming checkouts are read-only" paragraph (lines 124–126), `tests-v2/AGENTS.md`'s Scope Anchor (lines 11–13), and the deck's governance and merge rules — and confirm no rule text is reproduced, no rule is amended or overridden, and each reference names the deck as owner; then read the whole changed file and confirm the absence of any instruction to perform `.opencode` development work outside this repository's tree.
+- **Guard:** the deck's files remain unmodified — the guard is Item 8's path-confinement check.
 
 ### Item 4 — the permitted operations and their limits (R-4)
 
@@ -62,7 +62,7 @@ This plan delivers the root-repository change specified by `opencode-config#383`
 - **GREEN:** add the landing-target sentence to the section.
 - **Tier marks:** no authored test — instrument class: fact check.
 - **Instrument:** read the section at the branch tip and confirm the target repository is named and that no sentence states that deck content lands as a pull request against this repository.
-- **Guard:** the repository's own pull-request workflow is untouched — the guard is Item 9's path-confinement check.
+- **Guard:** the repository's own pull-request workflow is untouched — the guard is Item 8's path-confinement check.
 
 ### Item 6 — the issue-store routing (R-7)
 
@@ -71,74 +71,63 @@ This plan delivers the root-repository change specified by `opencode-config#383`
 - **GREEN:** add the routing sentence to the section.
 - **Tier marks:** no authored test — instrument class: fact check.
 - **Instrument:** read the section at the branch tip and confirm both store paths and both tracker repositories; cross-check the paths against the repository's actual layout (`.opencode/.issues/` and `.issues/` exist).
-- **Guard:** the existing "`.issues/` Is a Worktree — NOT a Regular Directory" section stays byte-identical — the guard is the diff instrument of Item 8.
+- **Guard:** the existing "`.issues/` Is a Worktree — NOT a Regular Directory" section stays byte-identical — the guard is the diff instrument of Item 7.
 
-### Item 7 — the deck's rules referenced by pointer only (R-8)
+### Item 7 — the preservation guard over the accumulated diff (R-10)
 
-- **Deliverable:** the section names the deck as the owner of its rules through pointer-style references — the deck's read-only rules and its terminology are the deck's to state — and reproduces no deck rule's text, amends no deck rule, and overrides no deck rule; any statement of a deck rule's applicability to this repository uses the deck's own wording or is left to the deck.
-- **RED:** read the branch's `AGENTS.md`: the SC-8 instrument read fails against the pre-change file — it reads the section for deck references and finds none, so no deck rule has an owner-pointer anywhere in the file, and the absence of reproduced rule text has nothing to observe.
-- **GREEN:** write the section's deck references as owner-pointers (as drafted in Items 3 and 6), then re-read them against the deck's own texts.
+- **Deliverable:** the branch's diff over `AGENTS.md` adds the new section and leaves every other pre-existing line byte-identical, with exactly two exceptions: the preamble paragraph's third sentence (pre-change lines 4–5), whose amendment Item 9 governs, and the trailing attribution footer, whose re-stamp Item 10 governs. No "Agent Deck" cross-reference line is added.
+- **RED:** run the SC-10 instrument over the accumulated branch diff (Items 1–6 committed): the read fails on any pre-existing line that was removed or modified other than the two stated exceptions, and on any added line outside the new section — the guard is what forces each content item's edit to land inside the section's added lines. Its failure mode is a drifted or removed pre-existing line, not a missing one.
+- **GREEN:** run the diff instrument over the accumulated branch diff and correct any drift so that only the new section's lines are added, plus the two stated exceptions once Items 9 and 10 have landed; confirm the preamble's first and second sentences and every other pre-existing line are byte-identical.
 - **Tier marks:** no authored test — instrument class: fact check.
-- **Instrument:** read the new section against the deck's cited texts — `.opencode/floor.md`'s deck-consumption boundary (lines 257–263), the deck README's "Consuming checkouts are read-only" paragraph (lines 124–126), `tests-v2/AGENTS.md`'s Scope Anchor (lines 11–13), and the deck's governance and merge rules — and confirm no rule text is reproduced, no rule is amended or overridden, and each reference names the deck as owner.
-- **Guard:** the deck's files remain unmodified — the guard is Item 9's path-confinement check.
-
-### Item 8 — the preservation guard over the accumulated diff (R-10)
-
-- **Deliverable:** the branch's diff over `AGENTS.md` adds the new section and leaves every other pre-existing line byte-identical, the trailing attribution footer excepted; no pre-existing line is removed or modified, and no "Agent Deck" cross-reference line is added.
-- **RED:** run the SC-10 instrument over the accumulated branch diff (Items 1–7 committed): the read fails on any pre-existing line that was removed or modified, and on any added line outside the new section — the guard is what forces each content item's edit to land inside the section's added lines. Its failure mode is a drifted or removed pre-existing line, not a missing one.
-- **GREEN:** run the diff instrument over the accumulated branch diff and correct any drift so that only the new section's lines are added; confirm the preamble's first two sentences and every other pre-existing line are byte-identical.
-- **Tier marks:** no authored test — instrument class: fact check.
-- **Instrument:** `git diff <base-commit>..<tip-commit> -- AGENTS.md` — with `<base-commit>` the merge-base of the change branch and the trunk `main` tip at branch creation, recorded in the pull request's Provenance section — and confirm the added lines are confined to the new section and that no other pre-existing line is removed or modified.
+- **Instrument:** `git diff <base-commit>..<tip-commit> -- AGENTS.md` — with `<base-commit>` the merge-base of the change branch and the trunk `main` tip at branch creation, recorded in the pull request's Provenance section — and confirm the added lines are confined to the new section, the changed lines are confined to the preamble's pre-change lines 4–5 and the trailing footer, and that no other pre-existing line is removed or modified.
 - **Guard:** the guard is the item itself: it observes the preservation state of every pre-existing line, including the pointer-discipline and build/test sections.
 
-### Item 9 — the path-confinement guard over the accumulated diff (R-11)
+### Item 8 — the path-confinement guard over the accumulated diff (R-11)
 
 - **Deliverable:** the branch's full diff touches no path other than the root `AGENTS.md` — no file under `.opencode/`, no `.gitmodules`, and no other path; the submodule pointer is not advanced by this change.
-- **RED:** run the SC-11 instrument over the accumulated branch diff (Items 1–8 committed): the read fails if any path beyond `AGENTS.md` appears in the branch-wide name-only diff — the guard is what keeps the change's reach to the file the spec names. Its failure mode is an extra path in the diff (a staged submodule pointer, an unrelated file), not a missing one.
+- **RED:** run the SC-11 instrument over the accumulated branch diff (Items 1–7 committed): the read fails if any path beyond `AGENTS.md` appears in the branch-wide name-only diff — the guard is what keeps the change's reach to the file the spec names. Its failure mode is an extra path in the diff (a staged submodule pointer, an unrelated file), not a missing one.
 - **GREEN:** run the name-only diff over the accumulated branch diff and confirm `AGENTS.md` is the only listed path; leave the parent repository's recorded gitlink untouched.
 - **Tier marks:** no authored test — instrument class: fact check.
 - **Instrument:** `git diff --name-only <base-commit>..<tip-commit>` — with `<base-commit>` the merge-base of the change branch and the trunk `main` tip at branch creation, recorded in the pull request's Provenance section — and confirm `AGENTS.md` is the only listed path.
 - **Guard:** the guard is the item itself: it observes the change's reach across the whole branch.
 
-### Item 10 — the preamble reconciliation (R-12)
+### Item 9 — the preamble reconciliation (R-12)
 
-- **Deliverable:** the preamble paragraph's third sentence is amended so that it no longer claims the file carries no facts of its own, names session-init as the source of the per-root facts the file does not state, and does not assert that the file states no rules; the preamble's first sentence ("This repository holds the agent configuration submodule.") and second sentence ("All agent rules and skills are in the submodule — not here.") remain byte-identical.
+- **Deliverable:** the preamble paragraph's third sentence is replaced with "This file is a slim pointer to the deck plus the per-root facts it states; the remaining per-root facts arrive from session-init." — a sentence that no longer claims the file carries no facts of its own, names session-init as the source of the per-root facts the file does not state, and does not assert that the file states no rules. The preamble's first sentence ("This repository holds the agent configuration submodule.") and second sentence ("All agent rules and skills are in the submodule — not here.") remain byte-identical.
 - **RED:** read the branch's `AGENTS.md`: the SC-12 instrument read fails against the pre-change file — the third sentence reads "This file is a slim pointer only; per-root facts arrive from session-init.", which the section's four per-root facts contradict.
-- **GREEN:** amend that sentence in place, leaving the first and second sentences untouched.
+- **GREEN:** replace that sentence in place, leaving the first and second sentences untouched.
 - **Tier marks:** no authored test — instrument class: fact check.
 - **Instrument:** read the changed preamble paragraph and compare it against `git show <base-commit>:AGENTS.md` — confirm the first and second sentences byte-identical, and the third sentence's three content points.
 - **Guard:** the first and second sentences remain byte-identical, and the deck remains the owner of the agent rules — the guard is this item's comparison against the base-commit text.
 
-### Item 11 — the attribution footer re-stamp
+### Item 10 — the attribution footer re-stamp
 
-- **Deliverable:** the file's trailing attribution footer is re-stamped with this session's runtime stamp, `🤖 Co-authored with AI: OpenCode (minimax-m3.1-flash)` — the footer R-10 exempts from byte-identity and the deck's attribution reference requires in a consuming repository for an authored or edited tracked file.
-- **RED:** read the branch's `AGENTS.md`: the footer still carries the previous session's stamp (`huggingface/zai-org/GLM-5.3-Flash`), so the assertion "the footer names this session's runtime stamp" fails.
-- **GREEN:** replace the footer line with the runtime stamp.
+- **Deliverable:** the file's trailing attribution footer is re-stamped with this session's runtime stamp, composed at emission time from the session's own identity data in the deck's attribution reference's form (`🤖 Co-authored with AI: <AgentName> (<ModelId>)`) — the footer R-10 exempts from byte-identity, and which the attribution reference requires in a consuming repository for an authored or edited tracked file.
+- **RED:** read the branch's `AGENTS.md`: the footer still carries a previous session's stamp (`🤖 Co-authored with AI: OpenCode (huggingface/zai-org/GLM-5.3-Flash)`), which is not this session's stamp — the assertion fails.
+- **GREEN:** compose the stamp from this session's runtime identity data (the agent name and model id supplied per session, never a value hardcoded in this plan) and replace the footer line with it.
 - **Tier marks:** no authored test — instrument class: fact check.
-- **Instrument:** read the file's last line and confirm it carries the runtime stamp in the attribution reference's form.
-- **Guard:** the footer's position and the file's no-trailing-newline ending are preserved — the guard is Item 8's diff instrument, which observes every added and changed line outside the new section.
+- **Instrument:** read the file's last line and confirm it carries the attribution reference's form, with the agent name and model id matching this session's runtime data.
+- **Guard:** the footer's position and the file's no-trailing-newline ending are preserved — the guard is Item 7's diff instrument, which observes every added and changed line outside the new section.
 
 ## Dependency order
 
 1. **Item 1** precedes every other item: it creates the section the remaining items write into, and its RED is the precondition every later item's RED builds on.
 2. **Items 2–4** follow Item 1 in that order, because Item 4's permission is conditioned on Item 2's URL predicate and credential precondition — Item 4's RED presupposes both statements exist.
-3. **Item 3** follows Item 1 and precedes Item 5, because the landing target is meaningful only once the section states that the work is performed in this checkout and pushed to the deck repository; Item 3 also supplies the authoring-location statement whose absence Item 3's own SC-9 check observes.
+3. **Item 3** follows Item 1 and precedes Item 5, because the landing target is meaningful only once the section states that the work is performed in this checkout and pushed to the deck repository; Item 3 also supplies the authoring-location statement whose absence Item 3's own SC-9 check observes, and the deck references whose fidelity Item 3's SC-8 check reads.
 4. **Item 6** follows Item 1 and is independent of Items 2–5; it is sequenced here so the section's issue-store routing is stated before the guard items read it.
-5. **Item 7** follows Items 3 and 6: it re-reads the deck references those items introduced, so its check observes the finished set of references rather than a partial one.
-6. **Items 8 and 9** follow Items 1–7: both are guards over the accumulated branch diff, so their RED precondition is the seven committed content items.
-7. **Item 10** follows Items 1–8: the preamble is reconciled against the section those items produced, not against an empty section.
-8. **Item 11** follows Item 10, so the file's footer is stamped last, after every content edit is in place.
+5. **Items 7 and 8** follow Items 1–6: both are guards over the accumulated branch diff, so their RED precondition is the six committed content items.
+6. **Item 9** follows Items 1–8: the preamble is reconciled against the section those items produced, not against an empty section.
+7. **Item 10** follows Item 9, so the file's footer is stamped last, after every content edit is in place.
 
 No cycle: no item's RED or GREEN depends on a later item.
 
 ## Deferrals
 
-- **The deck-side terminology clarification** (the deck's own term for a repository that hosts deck development) — owned by a sibling spec in the deck repository's store, not yet filed. It conditions the section's deck-terminology wording only; the operational statements this plan writes stand without it. Route: that sibling spec, filed under the deck's governance card.
-- **The deck's own floor carve-out** — the normative counterpart in the deck, owned by `.opencode#2852` (Part 1 of the umbrella `.opencode#2851`). Route: that issue's own pipeline; nothing in this plan depends on it.
+- **The deck-side carve-out and terminology clarification** — the deck's own statement of how its read-only rules and its terminology apply to a repository that hosts deck development work — is owned by the sibling spec in the deck repository's store that the governing spec records as not yet filed (number not yet assigned). It conditions the section's deck-terminology wording only; the operational statements this plan writes stand without it. Route: that sibling spec, filed under the deck's governance card.
 - **The submodule pointer advance** to a merged deck tip — excluded by R-11 and placed in a separate parent-repository change under the existing pointer discipline. Route: the next real parent change in this repository.
-- **The wording of the amended preamble sentence** — R-12 fixes its three content points and leaves the phrasing free; this plan fixes the phrasing it will write so the implementer need not decide it, and any other phrasing satisfying R-12 is equally acceptable.
+- **The "Agent Deck" cross-reference line** R-10 permits at most one — this plan does not add it; the section stands on its own. Route: a later parent-repository change, if the developer asks for the pointer.
 
-No other decision the implementation needs is deferred; each item's GREEN states the change it makes.
+No other decision the implementation needs is deferred; each item's GREEN states the change it makes, including the exact preamble replacement sentence (Item 9).
 
 ## Traceability
 
@@ -146,24 +135,23 @@ No other decision the implementation needs is deferred; each item's GREEN states
 |------|------------------|
 | Item 1 — home declaration | SC-1 |
 | Item 2 — write-access condition | SC-2 |
-| Item 3 — development-work scope and the off-tree absence | SC-3, SC-9 |
+| Item 3 — development-work scope, deck rules by pointer only, off-tree absence | SC-3, SC-8, SC-9 |
 | Item 4 — permitted operations and limits | SC-4 |
 | Item 5 — landing target and not-landing-here | SC-5, SC-6 |
 | Item 6 — issue-store routing | SC-7 |
-| Item 7 — deck rules by pointer only | SC-8 |
-| Item 8 — preservation guard over the diff | SC-10 |
-| Item 9 — path-confinement guard over the diff | SC-11 |
-| Item 10 — preamble reconciliation | SC-12 |
-| Item 11 — attribution footer re-stamp | SC-10 (R-10's footer exception) |
+| Item 7 — preservation guard over the diff | SC-10 |
+| Item 8 — path-confinement guard over the diff | SC-11 |
+| Item 9 — preamble reconciliation | SC-12 |
+| Item 10 — attribution footer re-stamp | SC-10 (R-10's footer exception) |
 
 ## Verification summary
 
-- **Fact checks (the plan's whole instrument class):** Items 1–7 and 10–11 verify by reading the branch's `AGENTS.md` and confirming stated content points — the repository's own test suite covers the deck's tools (`local-issues`, `session-init`) and says nothing about this file's prose, so no authored test exists or is warranted. Items 8–9 verify by running `git diff` over the accumulated branch diff.
+- **Fact checks (the plan's whole instrument class):** Items 1–6 and 9–10 verify by reading the branch's `AGENTS.md` and confirming stated content points — the repository's own test suite covers the deck's tools (`local-issues`, `session-init`) and says nothing about this file's prose, so no authored test exists or is warranted. Items 7–8 verify by running `git diff` over the accumulated branch diff.
 - **Authored tests:** none. No test file is created, and no test tier applies.
-- **Run timing:** every fact check runs at item cycle time, immediately after the item's commit; Items 8 and 9 re-run at PR-check time against the final tip, since they observe the accumulated diff.
+- **Run timing:** every fact check runs at item cycle time, immediately after the item's commit; Item 7 re-runs at PR-check time against the final tip, since it observes the accumulated diff after Items 9 and 10 have landed their two permitted exceptions.
 - **Unobserved failure modes and their routes:**
   - *The prose conveys a different meaning than the spec's requirement states* (a wording defect no text check detects) — caught by the fresh-context verification review at the PR boundary, which reads the changed file against the spec's requirements.
   - *The section reads well but misleads a session about where work is performed* (a semantic defect the spec's criteria do not observe) — caught by the same fresh-context verification review.
-  - *The file's provenance or diff shape deviates from the recorded base commit* — caught by the PR body's Provenance section naming the branch, base tip, and issue, and by the branch-side diff instruments of Items 8 and 9.
+  - *The file's provenance or diff shape deviates from the recorded base commit* — caught by the PR body's Provenance section naming the branch, base tip, and issue, and by the branch-side diff instruments of Items 7 and 8.
 
 🤖 Co-authored with AI: OpenCode (minimax-m3.1-flash)
