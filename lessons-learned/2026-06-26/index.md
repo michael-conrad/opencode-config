@@ -49,3 +49,7 @@
 **Fix:** Closed the defective issue, created a fresh placeholder issue, and dispatched `spec-creation --task write` as a clean-room sub-agent. The sub-agent independently read the affected files, verified claims against live sources, and produced the spec with proper exec-summary format.
 
 **Lesson:** The orchestrator must never write spec content inline. Every spec must be produced by dispatching `spec-creation --task write` to a clean-room sub-agent. The sub-agent independently discovers scope, verifies claims, and produces the deliverable. An inline-written spec is defective by definition — it was never independently verified. This applies to all content generation, not just specs: if a skill task exists for it, dispatch to the skill.
+
+---
+
+consumed: 2026-12-19 lessons recorded as repaired in place in the same session; both defect classes have since been absorbed by the deck current doctrine and no open remediation target remains
