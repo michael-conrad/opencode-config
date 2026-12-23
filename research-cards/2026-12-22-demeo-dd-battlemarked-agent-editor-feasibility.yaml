@@ -1,0 +1,67 @@
+# (YAML)
+topic: "Agent-driven level editing in Demeo x D&D: Battlemarked (Steam)"
+date: 2026-12-22
+confidence: 0.9
+question: >
+  Can an AI agent drive the level editor in Demeo: Dungeons & Dragons
+  (Battlemarked, Steam appid 3124340, Linux/Proton) — programmatic map building
+  rather than human mouse/keyboard use?
+
+findings: >
+  - The D&D title is "Demeo x Dungeons & Dragons: Battlemarked"
+    (appid 3124340, released 2025-11-20), Windows/macOS only (linux false),
+    runs on Linux via Proton — ProtonDB tier gold (7 reports, thin sample).
+    Sources (fetched 2026-12-22): store.steampowered.com API appids=3124340,
+    protondb.com reports summaries for 3124340.
+  - Resolution Games shipped a Campaign Editor Beta on 2026-12-08, built into
+    the Steam PC copy (main menu, free, beta, sample campaign round-trips,
+    dev playtest tools). No file-format or mod-API mentioned.
+    Source (fetched 2026-12-22): battlemarked.com/blog/campaign-editor-beta.
+  - No Steam Workshop on any Demeo title (appdetails categories checked); no
+    official SDK/API. modd.io is unrelated (404 for demeo).
+  - Original Demeo (1484280) modding: BepInEx 5.x / MelonLoader
+    (github.com/orendain/DemeoMods) and the stale official
+    DemeoModloaderAPI prototype (last push 2022-05-24). None confirmed
+    working on Battlemarked.
+  - Reddit/old-Demeo precedent: custom campaigns accepted as JSON files in a
+    folder (thread title observed, body login-walled). Battlemarked format
+    unknown at research time.
+  - "No downloadable community campaign corpus exists anywhere online
+    (checked 2026-12-23): GitHub, GitLab, Codeberg and Hugging Face searched —
+    zero .enc or campaign files. Steam Workshop empty for both appids.
+    Thunderstore has no Demeo community; no DSL spec repos. Sharing is
+    roadmap-only. Nexus, CurseForge, Reddit and Discord under-sampled
+    (bot-walled), so not fully ruled out there. The in-game sample campaign
+    is the only known .enc corpus today."
+
+ranked_paths: >
+  1. Author campaign files directly (if format is on-disk and text/JSON) —
+     highest leverage, schema learnable by diffing, confidence medium.
+  2. BepInEx in-process injection under Proton to call editor APIs
+     headlessly — pattern proven on Demeo, requires reverse-engineering
+     assemblies, confidence medium.
+  3. GUI automation of the editor — works in principle, brittle, low
+     confidence, no prior art.
+  4. Official SDK or Workshop — does not exist yet (roadmap pending).
+
+resolved: >
+  - date 2026-12-23 — Campaign format verified on local disk (read-only
+    inspection). Campaigns persist under the Proton prefix at
+    .steam/steam/steamapps/compatdata/3124340/pfx/drive_c/users/steamuser/
+    Documents/Battlemarked/Campaigns/<Name>/ — a campaign.yaml
+    (schemaVersion 24, flags, launch settings, per-scenario mapScene refs)
+    plus human-readable .enc files: an event-driven DSL
+    ("encounter X on interact() { popup { page(text: ...) } end; }",
+    movePieces with grid coords, parallel/lane timelines, @x,y
+    editor-position comments that round-trip with the editor's graph
+    layout). Path 1 (author files directly) is CONFIRMED — no GUI
+    automation or injection needed; agent and editor edit the same text
+    representation. Tiles and terrain come from campaign.yaml mapScene
+    asset refs, so raw terrain shaping may stay editor-bound.
+    lastEditedBySignature fields suggest possible signing/validation.
+
+next_step: >
+  Round-trip experiment: hand-edit a copy of an .enc or .yaml file, load it
+  in the editor to confirm it accepts agent-authored text and whether the
+  signature fields gate anything. Then enumerate the DSL vocabulary from
+  the 8 sample scenes.
