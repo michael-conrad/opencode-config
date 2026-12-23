@@ -61,7 +61,15 @@ resolved: >
     lastEditedBySignature fields suggest possible signing/validation.
 
 next_step: >
-  Round-trip experiment: hand-edit a copy of an .enc or .yaml file, load it
-  in the editor to confirm it accepts agent-authored text and whether the
-  signature fields gate anything. Then enumerate the DSL vocabulary from
-  the 8 sample scenes.
+  Round-trip experiment staged 2026-12-23: Campaigns/RT_Test_1/ (byte-copy of
+  the pristine sample; two text deltas — displayName "RT Test 1 (agent edit)";
+  piece_12.enc boulder popup replaced with an AGENTROUNDTRIP marker; guid and
+  signature fields deliberately left as-is). Pending the developer loading it
+  in the editor; the load result decides whether the editor accepts
+  agent-authored folders as-is.
+  DSL vocabulary enumerated 2026-12-23 — see companion card
+  research-cards/2026-12-23-demeo-battlemarked-encounter-dsl-inventory.md
+  (campaign.yaml schema, .enc trigger + statement census, namespaces, no
+  signature gate at file level, IL2CPP build).
+  Post-round-trip: sample agent-authored campaign from scratch as the
+  feasibility proof.
