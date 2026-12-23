@@ -22,7 +22,11 @@ findings: >
   - Original Demeo (1484280) modding: BepInEx 5.x / MelonLoader
     (github.com/orendain/DemeoMods) and the stale official
     DemeoModloaderAPI prototype (last push 2022-05-24). None confirmed
-    working on Battlemarked.
+    working on Battlemarked: BepInEx 6 IL2CPP x64 and MelonLoader both
+    support the title per github.com/McFredward/demeo-mixed-reality
+    (corrected 2026-12-23: injection viable but code-side; books remain
+    data-only). Terrain: editor authors custom level geometry via its own
+    scene system (scene/lvl files), separate from campaign.yaml/.enc.
   - Reddit/old-Demeo precedent: custom campaigns accepted as JSON files in a
     folder (thread title observed, body login-walled). Battlemarked format
     unknown at research time.

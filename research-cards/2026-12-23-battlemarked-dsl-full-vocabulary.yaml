@@ -1,0 +1,112 @@
+# (YAML)
+topic: "Battlemarked campaign-editor DSL — full vocabulary + engine capability verdicts (deep research)"
+date: 2026-12-23
+confidence: 0.85
+method: >
+  Tier-2 delivered-data analysis only (no binary decompile needed): custom
+  header-aware parser for IL2CPP metadata v39 (newer than public dump-tool
+  support), Addressables catalog.bin string scan, four-campaign corpus re-read
+  including a GUI-resaved schema-24 book. Artifacts under /tmp/opencode/bmresearch.
+  Tier-1 online sweep ran browser-first (playwright-cli headless); search
+  engines largely bot-walled; nothing publicly documents this DSL anywhere.
+
+verdicts: >
+  A. Condition vocabulary (confidence 0.9): four DSL-facing condition families
+     — flags (incl FlagAnd/FlagOr/FlagsAnd/FlagsOr), piecesOnBoard /
+     numberOfPiecesOnBoard / numberOfPiecesOnTeam with CountComparison
+     {AtLeast, AtMost, Exactly, MoreThan, FewerThan}, random(chancePercent),
+     roundsPassed; additional gated checks: gold equality (EqualOrLessThan /
+     EqualOrGreaterThan, goldOwner), option-level ability DC, card/status
+     presence checks. NO HP-threshold, no distance, no team-power beyond
+     counts, no weighted random. An actorsAreInsideTriggerArea engine class
+     exists (tile-area trigger conditions on steps).
+  B. Expression/arithmetic surface: NONE. The .enc grammar's FieldKind set
+     is refs/enums/lists only (no numeric-expression kind); no operator
+     tokens; 42-statement token table with fixed typed fields. Confirms
+     the matrix-math expectation: no in-game computation; ladders must be
+     decision trees over flag/count/random/rounds primitives.
+  C. Piece-behavior ceiling (0.85): aiBehaviour is a fixed 10-value engine
+     enum (BloodHound, DefaultBehaviour, BuffingBrawler, GlassCanon,
+     RangedSupport, Sequential, MoveTowardsPosition, SkittishScrapper,
+     FollowPlayer, SkittishCompanion); per-turn tactical policy NOT
+     authorable. Rich per-piece customization IS: hp/attack/movementRange/
+     meleeAttack/cards/aiBehaviour/barkGroup/tags/spawnWith (ability+
+     status names applied at spawn)/immuneTo/damageModifiers ({DamageType
+     asset ref, float multiplier}) plus unexercised fields: species,
+     backstory, customClass (HeroCustomClassYaml — D&D classes on
+     creatures), loot (LootTableYaml/EnemyRarity/WeightOf),
+     defaultInteraction/interactionsFile/npcEncounter(File), overrideStats
+     and overrideCards switches, piece kinds creature/interactable/HERO,
+     ShowsTalkButton.
+
+vocabulary: >
+  Triggers (7): startRound, repeatingRound, allEnemiesDead, tileEntered,
+  endOfStep (internal ENCOUNTER_ENDS/EndOfScenarioStep), interact, custom
+  (spelling/args unexercised in all corpora); gameOver exists in the
+  trigger-id family but not the editor TriggerTypes list.
+  Statements (42 in token table): alwaysJump, assignActorId, campaignComplete,
+  addInteraction, removeInteraction, clearLevelForCutscene, comment,
+  conditionalFlags/conditionalRandom/conditionalRoundsPassed/
+  conditionalPiecesOnBoard (branch nodes with branchTo, CountComparison),
+  cutsceneDialogue, despawnEnemies, despawnEnemiesOfType, despawnPiece
+  (grantExp), openDoor, closeDoor, faceEachOther, facePieces, flags,
+  giveCard (GiveTarget MainHero/AllHeroes...), giveGold, group, movePieces
+  (teleport flag, waypoint lists), parallel (lane variants: delayed,
+  one-at-once, lanes-at-once), playPieceAnimation, setPiecePose, playVfx,
+  popup (Page/Option, vote party, DEFAULT_PAGE_SECONDS), removeCard,
+  removeGold, removeTileEffect, setFreeVision, spawnInteractable, spawnPiece,
+  spawnTileEffect, startQuest, apply/removeStatusEffects, goToNextStep,
+  goToWorldMap, triggerEncounter (cascade encounters), wait; plus goto/else/
+  end;, @hidden, @in: keywords.
+  Editor-registry-only node classes (runtime/editor internal, not in the
+  .enc token table): camera, fade, sound, audioVFX, globalShader,
+  block/unblockLevelSection, hydrate/dehydrate (dungeon floors),
+  forceRevertTransformation, hint/notification popups, cutscene timeline
+  nodes, switchEncounter/GameplayIntensity/Team/Pose, spawnGroup(Advanced),
+  rotateGroup/piece, moveGroup, despawnGroup, branchCheck, branchToRandom,
+  applyTile(Effects), spawnBoardEffect, bookmark/shuffled/select-random tile
+  areas, actionDefinition, displayTurnSkippedMessage, getCurrent/showCurrent
+  popup.
+  Catalogs (asset registries, not DSL): ~779 AD_* ability-data segments,
+  94 PTL_* timelines, 682 VFXD_* VFX, 133 LevelDefinition_*,
+  DamageTypeRegistry (data catalog), status set (Sleep, Weakened,
+  BestowCurse, Frozen, Blinded, Burning, Charmed, Downed, Haste, Poison,
+  Regeneration, Stealth...), step types level/shop (ShopYaml/ShopSlotYaml),
+  exitCriteria {KeyRequired, KeyAndNoEnemiesNear, NoEnemiesNear},
+  quest objectives {Flag, KillEnemies}, enemy rarity {VeryCommon, Common,
+  Uncommon, Rare} + spawnCards weights + randomPois/poiAmounts.
+  Terrain: the editor authors custom level geometry via its own scene
+  system (SceneYaml/SceneLightingYaml/SceneGroundLayerYaml/
+  SceneWallKitStoreyYaml/.lvl files, terrain/paint/sculpt/walls/storeys
+  tools, UserLevelProp/Ground/TextureCatalogs) — serialized as separate
+  level files, not into campaign.yaml/.enc.
+
+online_findings: >
+  BepInEx 6 IL2CPP x64 AND MelonLoader both already support Battlemarked
+  (per demeo-mixed-reality README — corrects the earlier "Mono story moot"
+  note; injection is viable but still code-side, so books stay data-only).
+  Game namespaces: Boardgame.* (logic), Jade.* (framework/editor —
+  Jade.CampaignEditor.*). Assembly names Assembly-CSharp/GameView/Jade.*.
+  Zero public DSL documentation exists (searches + GitHub issue/code sweep:
+  no hits for piecesOnBoard/aiBehaviour/startRound outside our session).
+  Official editor beta page confirms assets = Campaigns I+II pre-made,
+  dev playtest tools in-editor, publication on roadmap; official Discord
+  invite exists (login-walled for scraping).
+
+gaps:
+  - overrideStats/overrideCards true-semantics and AiBehaviourDetails
+    parameter exposure need method-body decompile (metadata v39 blocks
+    public dump tools; mono exists on machine; gap stated, not forced).
+  - Exact EncounterTriggerId member list vs TriggerTypes naming deltas.
+  - Hero-kind pieces in user campaigns (customClass/loot) unexercised
+    locally; onCustom trigger DSL spelling unobserved; gameOver
+    reachability unknown.
+  - Whether GUI-built custom levels land as .lvl/scene files inside the
+    book folder (no fully custom local level exists yet to observe).
+
+next_step: >
+  Feed vocabulary into the repo's docs thread (progressive-disclosure
+  reference). Resolve the four unresolved surfaces with one targeted
+  observation each (onCustom via editor graph, hero piece via editor,
+  custom-level save location via editor save, gameOver search in dump
+  when tooling supports v39).
