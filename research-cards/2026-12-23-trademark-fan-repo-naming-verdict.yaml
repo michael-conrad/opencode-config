@@ -1,0 +1,85 @@
+# (YAML)
+topic: "Trademark landscape for the public fan-repo (naming + content rules)"
+date: 2026-12-23
+confidence: 0.8
+question: >
+  Mark ownership and fan-content rules relevant to a public GitHub repo of
+  fan-made campaign books + file-format docs for the tabletop game
+  (Demeo x D&D: Battlemarked, Resolution Games) — slug strategy, README
+  requirements, takedown risk.
+
+findings: >
+  - DEMEO (Resolution Games AB): two live USPTO registrations — reg
+    7121707 (stylized, classes 9+41, filed 2022, registered 2023-07-25,
+    LIVE) and reg 6542276 (standard-character word mark, class 9,
+    registered 2021, live; claims EUIPO priority 018270553). Verified
+    primary via TSDR status views, fetched 2026-12-23.
+  - DUNGEONS & DRAGONS (Wizards of the Coast LLC): live family — reg
+    1166670 (1981, class 28, renewed 2021), reg 5596040 (service mark,
+    class 41, live), reg 4392351 (class 9, renewed 2024); Trademarkia
+    shows ~8+ live records across classes 9/16/25/28/41. No class-42
+    exact record surfaced. Literal "D&D" serial not verified (parser
+    splits on ampersand) — gap.
+  - BATTLEMARKED: no USPTO registration found (Trademarkia exact search:
+    "No exact matches", fetched 2026-12-23), and the vendor's own Steam
+    legal line claims only Demeo and Dungeons & Dragons as trademarks.
+    Caveat: recent filings lag mirrors; EU/Swedish registries
+    unreachable (bot-walled). Re-check before public launch.
+  - Wizards Fan Content Policy (company.wizards.com, "Last Updated
+    November 15, 2017", fetched 2026-12-23): free access mandatory (no
+    paywalls/subscriptions/registration gates; donations, sponsorships,
+    ad revenue explicitly allowed); naming rule requires an explicit
+    unofficial disclaimer using their verbatim template and forbids use
+    of Wizards logos/trademarks; no Wizards IP in other games (books run
+    inside the official game, which stays inside the policy); policy
+    revocable at will; indemnification required.
+  - Resolution Games EULA/ToU (fetched 2026-12-23): trademarks may not be
+    used in ways likely to confuse; User Created Content ownership
+    remains with the creator (EULA §7A) with a broad license to RG; RG
+    runs a DMCA process for UCC; ToU bars disassembly/decompilation of
+    the software — documenting the editor's output format is adjacent
+    to, not squarely within, that clause.
+  - GitHub precedent (dmca archive fetched 2026-12-23, 22948 notices):
+    only 3 Wizards notices ever, all targeting verbatim rulebook mirrors
+    (5e grimoire, 5etools). No Demeo or Battlemarked notice. Descriptive
+    fan naming never a demonstrated enforcement target. Existing Battlemarked
+    fan repos (demeo-mixed-reality, BattlemarkedCharacterBuilder,
+    DemeoMods) carry game names in slugs, mostly without disclaimers;
+    the cleanest norm example is a PT-BR translation repo self-labeling
+    unofficial.
+
+verdicts: >
+  1. Slug strategy ranked by risk: any mark-word slug (Dungeon-Dragons /
+     Demeo = avoided) > Battlemarked slug (weakest mark claim but common
+     law risk) > zero-mark slug with descriptive references in
+     README/docs (chosen direction; candidates gamebook-forge /
+     gamebook-codex, both zero GitHub search collisions 2026-12-23).
+  2. README/docs requirements: dual disclaimers — Wizards verbatim
+     template ("...is unofficial Fan Content permitted under the Fan
+     Content Policy. Not approved/endorsed by Wizards. Portions of the
+     materials used are property of Wizards of the Coast. (c)Wizards of
+     the Coast LLC.") plus an RG equivalence ("Not affiliated with or
+     endorsed by Resolution Games AB. Demeo is a trademark of Resolution
+     Games AB.", mirroring Steam's own attribution). No logos, no copied
+     rule text; originals authorial. Non-commercial, no paywall.
+  3. Reverse-engineering posture: delivered-data analysis (shipped
+     campaign/asset files) before binary decompile; document the
+     editor's output format observationally; decompilation is the
+     developer's standing direction — tier-ordered, tension recorded on
+     the project research card.
+
+gaps:
+  - USPTO interactive search needs an authenticated session (TSDR status
+    views worked; tmsearch UI/API did not).
+  - BATTLEMARKED absence-of-record is mirror evidence; pending filings lag.
+  - EU/Swedish registries unverified (bot walls).
+  - Literal D&D serial unverified; Wizards FAQ trademark list is an image.
+  - RG in-game UCC Guidelines text is not publicly hosted (404s).
+  - Non-GitHub takedown history rests on indirect evidence (search engines
+    unreliable in-session; DDG blocked, Bing polluted).
+
+next_step: >
+  Re-check BATTLEMARKED on Trademarkia/USPTO before public launch; when
+  Resolution ships the official publication pipeline, revisit hosting and
+  naming posture; keep docs observational (files the editor outputs) as
+  the standing rule, with binary work last and recorded.
