@@ -82,3 +82,14 @@ next_step: >
   LevelDefinition_C99_01_BasicTutorial tile; DireWolf + authored Agent Stone
   interactable; intro/victory/interact encounters exercising popup, flags(),
   allEnemiesDead, quest chaining). Pending the developer loading it.
+  First load FAILED validation, agent-diagnosed from Player.log (Unity log
+  under LocalLow/Resolution Games/Battlemarked/): the UserCampaignLoader
+  logs "not loading '<path>':" with per-node validation paths
+  ([piece_1 › piece_1 › Node 3 (flags[0])], quest objective refs) — root
+  cause a flag referenced but never defined (the agent's authoring bug);
+  the three failing refs were exactly the undefined flag's refs.
+  Closed agent-authoring loop established: write files, trigger the
+  main-menu campaign reload, read the validation log, fix, iterate — no
+  human reading of editor errors needed. A local reference-resolution
+  linter (flags, pieces, quests versus defined sets) is the first authoring
+  tool to grow. Flag added to the prototype; re-load pending.
