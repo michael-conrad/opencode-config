@@ -71,5 +71,14 @@ next_step: >
   research-cards/2026-12-23-demeo-battlemarked-encounter-dsl-inventory.md
   (campaign.yaml schema, .enc trigger + statement census, namespaces, no
   signature gate at file level, IL2CPP build).
-  Post-round-trip: sample agent-authored campaign from scratch as the
-  feasibility proof.
+  Post-round-trip confirmed 2026-12-23: the developer loaded RT_Test_1 and
+  interacted with the boulders; disk evidence shows the game accepted the
+  hand-authored folder (schemaVersion migrated 19 to 24, revision 0 to 1,
+  lastEditedBySignature recomputed by the game itself) while the agent's
+  AGENTROUNDTRIP dialogue survived the re-save — signature is game-maintained
+  attestation, not a tamper gate. Agent-authored text round-trips fully.
+  Next: feasibility proof staged — Campaigns/Agent_Prototype_1/ authored
+  from scratch by the agent (fresh guid; 1 scenario/1 step on the known-good
+  LevelDefinition_C99_01_BasicTutorial tile; DireWolf + authored Agent Stone
+  interactable; intro/victory/interact encounters exercising popup, flags(),
+  allEnemiesDead, quest chaining). Pending the developer loading it.
