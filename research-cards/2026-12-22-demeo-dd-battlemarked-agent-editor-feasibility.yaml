@@ -103,4 +103,14 @@ next_step: >
   sample's validated squares for the same tile. Authoring lesson: the
   closed loop needs a placement-pattern table per shipped level plus the
   startQuest convention; UI advisories are the loop's blind spot — log
-  only carries load-fatal validation.
+  only carries load-fatal validation. Authoring lesson: the
+  closed loop needs a placement-pattern table per shipped level plus the
+  startQuest convention; UI advisories are the loop's blind spot — log
+  only carries load-fatal validation. 2026-12-23 developer direction for
+  the next research phase: search online FIRST (second-hand sources fine —
+  existing datamining, modding writeups, the Demeo mod ecosystem) before
+  local decompilation of the IL2CPP binaries; decompilation is authorized;
+  sub-agents are bound browser-first via the playwright-cli card named in
+  the dispatch prompt (routing transfer). Scope: full DSL/condition
+  vocabulary, engine capability surface (behavior customization ceiling,
+  selection-ladder semantics, any expression/math surface), piece catalogs.
