@@ -92,4 +92,15 @@ next_step: >
   main-menu campaign reload, read the validation log, fix, iterate — no
   human reading of editor errors needed. A local reference-resolution
   linter (flags, pieces, quests versus defined sets) is the first authoring
-  tool to grow. Flag added to the prototype; re-load pending.
+  tool to grow. Flag added; re-load confirmed by log ("4 loaded, 0 failed")
+  — the load loop is validated. The editor ALSO shows in-UI advisory
+  warnings that do NOT reach Player.log: "non-startable quests" (quests
+  need startQuest() in an encounter plus completionActions chaining) and
+  "incorrectly placed pieces (collisions)" (piece overlapping level
+  geometry — placements must come from validated coordinates in shipped
+  or sample usage of the same LevelDefinition). Advisory-fix round applied:
+  startQuest(quest_1) + completionActions chain, spawns moved onto the
+  sample's validated squares for the same tile. Authoring lesson: the
+  closed loop needs a placement-pattern table per shipped level plus the
+  startQuest convention; UI advisories are the loop's blind spot — log
+  only carries load-fatal validation.
