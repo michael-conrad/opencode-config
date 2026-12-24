@@ -129,5 +129,7 @@ next_step: >
   against verbatim rulebook copies, none vs fan tooling. Naming: mark-free
   slug (candidates gamebook-forge / gamebook-codex, zero search
   collisions); README needs dual disclaimer (WotC template + RG
-  equivalence). Decision for the developer pending its comfort with the
-  candidates.
+  equivalence). Naming decided 2026-12-23 (developer confirmation): slug
+  `demeo-battlemarked-gamebooks`, public GitHub repo under michael-conrad;
+  WotC named descriptively in README under its fan-content policy template
+  only — not in the slug.
