@@ -4,7 +4,7 @@ title: '[SPEC] LaTeX Paper: Same-Model Adversarial Auditor Divergence via Role-D
 labels:
 - needs-approval
 github_url: https://github.com/michael-conrad/opencode-config/issues/162
-status: open
+status: closed
 remote_url: https://github.com/michael-conrad/opencode-config/issues/162
 body: "## [SPEC] LaTeX Paper: Same-Model Adversarial Auditor Divergence via Role-Differentiated\
   \ Agent Chains\n\n**Status:** DRAFT\n**Primary Reference:** DiMo (He & Feng, arXiv:2510.16645,\
@@ -84,4 +84,4 @@ body: "## [SPEC] LaTeX Paper: Same-Model Adversarial Auditor Divergence via Role
   \ follow the academic peer review pipeline from [#125](https://github.com/michael-conrad/opencode-config/issues/125):\
   \ editor desk review → dual independent reviews → editor decision → revision → audit\
   \ → final.\n\n---\n\n\U0001F916 Co-authored with AI: OpenCode (ollama-cloud/deepseek-v4-flash)"
-updated_at: '2026-12-03T20:37:14+00:00'
+updated_at: '2026-12-28T19:49:41+00:00'
